@@ -85,7 +85,8 @@
       line-height: 1.8;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 84px;
+      padding-top: 100px;
+      padding-bottom: 16px;
     }
 
     button, input, select {
@@ -321,17 +322,20 @@
     }
 
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 30;
+      left: 0;
+      right: 0;
+      z-index: 100;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(35, 79, 113, 0.07);
     }
 
     .brand-box {
@@ -339,6 +343,21 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-text #app-brand-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+    .brand-text #app-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1px;
     }
 
     .brand-logo {
@@ -361,6 +380,18 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .timer-readout {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     .layout-body {
@@ -764,23 +795,7 @@
       margin-bottom: 8px;
     }
 
-    #bottom-timer-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: var(--surface);
-      color: var(--text);
-      border-top: 1.5px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 -6px 20px rgba(35, 79, 113, 0.08);
-    }
+
 
     .timer-readout {
       display: flex;
@@ -803,7 +818,7 @@
 
     .toast {
       position: fixed;
-      bottom: 74px;
+      bottom: 20px;
       inset-inline-start: 18px;
       z-index: 60;
       background: var(--primary);
@@ -846,7 +861,7 @@
         position: fixed;
         top: 62px;
         inset-inline-end: 0;
-        bottom: 64px;
+        bottom: 0;
         z-index: 42;
         width: min(82vw, 300px);
         transform: translateX(100%);
@@ -874,12 +889,12 @@
   
     /* ===== Mobile safe-area & dynamic viewport ===== */
     html, body { height: 100%; }
-    body { min-height: 100vh; min-height: 100dvh; padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-    #auth-screen, #app-screen { min-height: calc(100vh - 84px); min-height: calc(100dvh - 84px); }
-    .topbar { top: env(safe-area-inset-top, 0px); }
-    #bottom-timer-dock { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: calc(18px + env(safe-area-inset-left, 0px)); padding-right: calc(18px + env(safe-area-inset-right, 0px)); }
-    .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
-    @media (max-width: 960px) { .sidebar { top: calc(62px + env(safe-area-inset-top, 0px)); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); } }
+    body { min-height: 100vh; min-height: 100dvh; padding-top: calc(100px + env(safe-area-inset-top, 0px)); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    #auth-screen, #app-screen { min-height: calc(100vh - 94px); min-height: calc(100dvh - 94px); }
+    .topbar { top: env(safe-area-inset-top, 0px); padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+
+    .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+    @media (max-width: 960px) { .sidebar { top: calc(140px + env(safe-area-inset-top, 0px)); bottom: env(safe-area-inset-bottom, 0px); } }
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
@@ -903,7 +918,64 @@
       --shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
     }
     body { background: radial-gradient(circle at 12% 6%, var(--sky-soft), transparent 38%), radial-gradient(circle at 90% 10%, var(--calm-blue-soft), transparent 40%), var(--bg); }
-  </style>
+  
+    @media (max-width: 960px) {
+      body {
+        padding-top: calc(80px + env(safe-area-inset-top, 0px)) !important;
+      }
+      .topbar {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .topbar-actions {
+        gap: 6px;
+      }
+      .brand-box {
+        gap: 6px;
+      }
+      .timer-readout {
+        font-size: 0.75rem !important;
+      }
+      .timer-digits {
+        padding: 2px 8px !important;
+        font-size: 0.85rem !important;
+      }
+    }
+    @media (max-width: 680px) {
+      body {
+        padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 6px 10px;
+      }
+      .topbar #btn-kw-mode,
+      .topbar #btn-share-top,
+      .topbar #user-status-badge {
+        display: none;
+      }
+      #app-brand-title {
+        font-size: 0.82rem !important;
+      }
+      #app-brand-sub {
+        font-size: 0.65rem !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .topbar .switcher-group {
+        display: none;
+      }
+      .topbar #btn-logout {
+        padding: 5px 8px !important;
+        font-size: 0.7rem !important;
+      }
+      .timer-readout {
+        font-size: 0.72rem;
+      }
+    }
+</style>
 </head>
 <body>
 
@@ -973,13 +1045,21 @@
       <div class="brand-box">
         <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn" onclick="toggleMobileSidebar()"></button>
         <div class="brand-logo">AI</div>
-        <div>
-          <div id="app-brand-title" style="font-weight: 900; font-size: 0.95rem;"></div>
-          <div id="app-brand-sub" style="font-size: 0.72rem; font-weight: 800; color: var(--primary);"></div>
+        <div class="brand-text">
+          <div id="app-brand-title"></div>
+          <div id="app-brand-sub"></div>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <div class="timer-readout" style="display: flex; align-items: center; gap: 6px; margin-inline-end: 6px; flex-wrap: wrap;">
+          <span id="dock-timer-label"></span>
+          <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
+          <span id="dock-days-badge" class="badge" style="font-size: 0.7rem;"></span>
+          <button type="button" id="dock-toggle-btn" class="btn-primary" style="padding: 5px 10px; font-size: 0.72rem;" onclick="toggleStudyTimer()"></button>
+          <button type="button" id="dock-reset-btn" class="btn-secondary" style="padding: 5px 9px; font-size: 0.72rem;" onclick="resetStudyTimer()"></button>
+        </div>
+
         <span class="badge" id="user-status-badge"></span>
 
         <div class="switcher-group" aria-label="Language switcher">
@@ -1039,22 +1119,6 @@
           </a>
         </footer>
       </main>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 3. BOTTOM FIXED STUDY TIMER DOCK                                      -->
-  <!-- ===================================================================== -->
-  <div id="bottom-timer-dock">
-    <div class="timer-readout">
-      <span id="dock-timer-label"></span>
-      <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
-      <span id="dock-days-badge" class="badge" style="font-size: 0.72rem;"></span>
-    </div>
-
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <button type="button" id="dock-toggle-btn" class="btn-primary" style="padding: 7px 14px; font-size: 0.8rem;" onclick="toggleStudyTimer()"></button>
-      <button type="button" id="dock-reset-btn" class="btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;" onclick="resetStudyTimer()"></button>
     </div>
   </div>
 
@@ -4273,6 +4337,25 @@
         loginSuccess(currentUser);
       }
     });
-  </script>
+  
+    // Dynamically adjust so fixed topbar never covers content
+    function adjustTopbarPadding() {
+      const topbar = document.querySelector('.topbar');
+      const app = document.getElementById('app-screen');
+      if (topbar && app && !app.classList.contains('hidden')) {
+        const h = topbar.getBoundingClientRect().height;
+        document.body.style.paddingTop = (h + 12) + 'px';
+        // Extra safety for main content
+        const main = document.querySelector('.main-content');
+        if (main) main.style.paddingTop = '12px';
+      }
+    }
+    window.addEventListener('load', adjustTopbarPadding);
+    window.addEventListener('resize', adjustTopbarPadding);
+    window.addEventListener('orientationchange', adjustTopbarPadding);
+    setInterval(adjustTopbarPadding, 800); // keep adjusting while app is visible
+    setTimeout(adjustTopbarPadding, 200);
+    setTimeout(adjustTopbarPadding, 800);
+</script>
 </body>
-</html>  
+</html> 
