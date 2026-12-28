@@ -501,7 +501,7 @@
       transition: opacity 0.48s ease var(--reveal-delay, 0ms), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
     }
 
-    .reveal-on-scroll.is-visible {
+    .reveal-on-scroll.is-revealed {
       opacity: 1;
       transform: translateY(0);
     }
@@ -3575,11 +3575,11 @@
       });
     }
 
-    function revealContent(container) {
+    function revealContent(container, animate = true) {
       if (revealObserver) revealObserver.disconnect();
       const revealItems = container.querySelectorAll('.hero-banner, .card, .domain-block-card, .detail-list-item, section');
-      if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-        revealItems.forEach(item => item.classList.add('is-visible'));
+      if (!animate || prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('is-revealed'));
         return;
       }
 
@@ -3590,7 +3590,7 @@
       revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.add('is-revealed');
             revealObserver.unobserve(entry.target);
           }
         });
@@ -3637,11 +3637,7 @@
       }
       lastRenderedTab = activeTab;
 
-      if (skipReveal) {
-        if (revealObserver) revealObserver.disconnect();
-      } else {
-        revealContent(container);
-      }
+      revealContent(container, !skipReveal && previousTab !== activeTab);
       if (activeTab === 'dashboard' && !dashboardCountersAnimated) {
         animateCounters(container);
         dashboardCountersAnimated = true;
