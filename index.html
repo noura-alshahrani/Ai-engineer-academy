@@ -98,7 +98,7 @@
     }
 
     button:active:not(:disabled) {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
     button:disabled {
@@ -430,6 +430,27 @@
       margin-bottom: 6px;
     }
 
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ui-icon {
+      width: 1.15em;
+      height: 1.15em;
+      flex: 0 0 auto;
+      vertical-align: -0.18em;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .nav-label .ui-icon { width: 1.2em; height: 1.2em; }
+
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
     .nav-btn.active {
       background: var(--primary);
@@ -457,7 +478,7 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .domain-block-card {
@@ -467,7 +488,7 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 22px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .detail-list-item {
@@ -476,13 +497,75 @@
 
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.42s ease, transform 0.42s ease;
+      transform: translateY(18px);
+      transition: opacity 0.48s ease var(--reveal-delay, 0ms), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
     }
 
     .reveal-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    #scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1100;
+      height: 3px;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    #scroll-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.12s linear;
+    }
+
+    .visitor-badge {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      margin-top: 12px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 5px 16px rgba(36, 41, 42, 0.07);
+    }
+
+    .visitor-badge.is-visible {
+      display: inline-flex;
+      animation: visitor-badge-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes visitor-badge-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #view-container.view-transition-enter {
+      animation: view-transition-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes view-transition-enter {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .celebration {
+      animation: calm-celebration 1.1s ease-out 1;
+    }
+
+    @keyframes calm-celebration {
+      0% { box-shadow: 0 0 0 0 var(--success-soft); }
+      45% { box-shadow: 0 0 0 7px var(--success-soft); }
+      100% { box-shadow: var(--shadow); }
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1250,10 +1333,17 @@
         opacity: 1;
         transform: none;
       }
+      .visitor-badge.is-visible,
+      #view-container.view-transition-enter,
+      .celebration {
+        animation: none;
+      }
     }
 </style>
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"><span></span></div>
+  <span id="busuanzi_value_site_uv" class="hidden" aria-hidden="true"></span>
 
   <!-- ===================================================================== -->
   <!-- 1. SIMPLE NAME-ONLY LOGIN GATE                                        -->
@@ -1403,7 +1493,7 @@
     <div class="modal-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
         <h3 id="share-modal-title" style="font-weight: 900; font-size: 1.05rem;"></h3>
-        <button type="button" class="btn-secondary" onclick="closeShareModal()">✕</button>
+        <button type="button" class="btn-secondary" aria-label="Close" onclick="closeShareModal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
@@ -1455,53 +1545,53 @@
         themeAuto: 'تلقائي',
         themeLight: 'فاتح',
         themeDark: 'داكن',
-        authBadge: '✨ دخول مباشر بالاسم فقط',
+        authBadge: 'دخول مباشر بالاسم فقط',
         authTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي',
         authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
-        authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
+        authNote: '<strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
         authNameLabel: 'الاسم (اكتب اسمك للبدء وحفظ التقدم)',
         authNamePlaceholder: 'مثال: نورة الشهراني',
         authSubmit: 'دخول إلى المنصة ←',
         authNameError: 'يرجى كتابة الاسم (حرفين على الأقل) للبدء وحفظ التقدم.',
         langPrefix: 'اللغة:',
-        kwOn: '🔑 مفاتيح الحل: مفعّل',
-        kwOff: '🔑 مفاتيح الحل: إيقاف',
-        shareBtn: '📤 مشاركة',
+        kwOn: 'مفاتيح الحل: مفعّل',
+        kwOff: 'مفاتيح الحل: إيقاف',
+        shareBtn: 'مشاركة',
         logoutBtn: 'تسجيل الخروج',
-        menuBtn: '☰ القائمة',
+        menuBtn: 'القائمة',
         readinessLabel: 'الجاهزية للاختبار',
         savedLabel: 'محفوظ',
         nav: {
-          dashboard: '📊 لوحة التحكم والتقويم الدراسي',
-          weakness: '🎯 نقاط الضعف وما يجب مراجعته',
-          guide: '🧭 طبيعة الاختبار و6 خطوات الحل',
-          curriculum: '📚 المناهج / الدروس (7 مجالات)',
-          aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
-          glossary: '📖 المصطلحات التقنية',
-          scenarios: '🎯 تدريب السيناريوهات الواقعية',
-          keywords: '🔑 دليل مفاتيح الحل السريع',
-          deployment: '🚀 ماستر كلاس النشر و MLOps',
-          exams: '🏆 محاكي الاختبارات الحضورية',
-          finalreview: '✅ المراجعة النهائية (محاور + مصطلحات)',
-          progress: '📈 متابعة التقدم والنسخ الاحتياطي'
+          dashboard: 'لوحة التحكم والتقويم الدراسي',
+          weakness: 'نقاط الضعف وما يجب مراجعته',
+          guide: 'طبيعة الاختبار و6 خطوات الحل',
+          curriculum: 'المناهج / الدروس (7 مجالات)',
+          aifundamentals: 'أساسيات الذكاء للمبتدئين',
+          glossary: 'المصطلحات التقنية',
+          scenarios: 'تدريب السيناريوهات الواقعية',
+          keywords: 'دليل مفاتيح الحل السريع',
+          deployment: 'ماستر كلاس النشر و MLOps',
+          exams: 'محاكي الاختبارات الحضورية',
+          finalreview: 'المراجعة النهائية (محاور + مصطلحات)',
+          progress: 'متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 120 سؤالاً (3 ساعات) / محاكي 140 سؤالاً • سيناريوهات عملية',
         heroTitle: 'الاستعداد العملي لشارة مهندس الذكاء الاصطناعي (SDAIA)',
         heroDesc: 'افهم الفكرة والفرق بعمق بدل الحفظ المجرد، مع مراجعة شاملة للمحاور والمصطلحات وتجارب المختبرين السابقين وتشخيص نقاط ضعفك.',
         startCurriculum: 'بدء المناهج / الدروس الآن ←',
-        startFundamentals: '🧠 أساسيات المبتدئين',
-        startGlossary: '📖 المصطلحات التقنية',
+        startFundamentals: 'أساسيات المبتدئين',
+        startGlossary: 'المصطلحات التقنية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'نقاط الضعف / الأخطاء',
-        calendarTitle: '🗓️ التقويم الدراسي الكامل',
+        calendarTitle: 'التقويم الدراسي الكامل',
         durationLabel: 'كم مدة الدراسة؟ (اختيار أو زيادة عدد الأيام):',
         addDaysBtn: '+ زيادة 3 أيام',
         customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
         openDayLessons: 'فتح دروس هذا اليوم ←',
-        correctMsg: '🎉 إجابة صحيحة!',
-        wrongMsg: '❌ إجابة خاطئة — أضيفت لنقاط الضعف والمراجعة',
+        correctMsg: 'إجابة صحيحة!',
+        wrongMsg: 'إجابة خاطئة — أضيفت لنقاط الضعف والمراجعة',
         confirmBtn: 'تأكيد الإجابة',
         nextScenario: 'السيناريو التالي ←',
         nextLessonBtn: 'الدرس القادم ←',
@@ -1509,10 +1599,10 @@
         shareDesc: 'مشاركة رابط المنصة مع حفظ حقوق الإعداد وإخلاء المسؤولية.',
         waBtn: 'مشاركة عبر واتساب',
         copyBtn: 'نسخ رسالة الدعوة',
-        dockTimerLabel: '⏱️ مؤقت المذاكرة:',
-        dockStart: '▶ تشغيل المؤقت',
-        dockPause: '⏸ إيقاف المؤقت',
-        dockReset: '↺ تصفير المؤقت',
+        dockTimerLabel: 'مؤقت المذاكرة:',
+        dockStart: 'تشغيل المؤقت',
+        dockPause: 'إيقاف المؤقت',
+        dockReset: 'تصفير المؤقت',
         eliminateBtn: 'شطب',
         scenarioTag: 'سيناريو واقعي من تجارب المختبرين'
       },
@@ -1523,53 +1613,53 @@
         themeAuto: 'Auto',
         themeLight: 'Light',
         themeDark: 'Dark',
-        authBadge: '✨ Instant Name-Only Access',
+        authBadge: 'Instant Name-Only Access',
         authTitle: 'AI Engineer Badge Prep Platform',
         authDesc: 'Enter your name only and start studying and taking practice exams right away with no sign-up or password.',
-        authNote: '💡 <strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so completed lessons, scores, and weak-spot diagnostics persist automatically.',
+        authNote: '<strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so completed lessons, scores, and weak-spot diagnostics persist automatically.',
         authNameLabel: 'Your Name (Enter your name to start & save progress)',
         authNamePlaceholder: 'e.g., Norah Alshahrani',
         authSubmit: 'Enter Platform →',
         authNameError: 'Please enter a name (at least 2 characters) to continue.',
         langPrefix: 'Lang:',
-        kwOn: '🔑 Key Clues: ON',
-        kwOff: '🔑 Key Clues: OFF',
-        shareBtn: '📤 Share',
+        kwOn: 'Key Clues: ON',
+        kwOff: 'Key Clues: OFF',
+        shareBtn: 'Share',
         logoutBtn: 'Sign Out',
-        menuBtn: '☰ Menu',
+        menuBtn: 'Menu',
         readinessLabel: 'Exam Readiness',
         savedLabel: 'Saved',
         nav: {
-          dashboard: '📊 Dashboard & Study Calendar',
-          weakness: '🎯 Weaknesses & What to Revisit',
-          guide: '🧭 Exam Format & 6-Step Method',
-          curriculum: '📚 Curriculum / Lessons (7 Domains)',
-          aifundamentals: '🧠 AI Basics for Beginners',
-          glossary: '📖 Technical Glossary',
-          scenarios: '🎯 Real-World Scenario Drill',
-          keywords: '🔑 Keyword Cheat-Sheet',
-          deployment: '🚀 Deployment & MLOps Masterclass',
-          exams: '🏆 Proctored Exam Simulator',
-          finalreview: '✅ Final Review (Domains + Glossary)',
-          progress: '📈 Progress & Backup'
+          dashboard: 'Dashboard & Study Calendar',
+          weakness: 'Weaknesses & What to Revisit',
+          guide: 'Exam Format & 6-Step Method',
+          curriculum: 'Curriculum / Lessons (7 Domains)',
+          aifundamentals: 'AI Basics for Beginners',
+          glossary: 'Technical Glossary',
+          scenarios: 'Real-World Scenario Drill',
+          keywords: 'Keyword Cheat-Sheet',
+          deployment: 'Deployment & MLOps Masterclass',
+          exams: 'Proctored Exam Simulator',
+          finalreview: 'Final Review (Domains + Glossary)',
+          progress: 'Progress & Backup'
         },
         heroTag: 'Proctored Exam • 120 MCQs (3 hrs) / 140-Q Simulator • Scenario-Based',
         heroTitle: 'Prepare for the AI Engineer Badge (SDAIA)',
         heroDesc: 'Understand concepts and core differences deeply rather than memorizing—built for both beginners and experienced engineers.',
         startCurriculum: 'Start Curriculum / Lessons →',
-        startFundamentals: '🧠 Beginner Basics',
-        startGlossary: '📖 Glossary',
+        startFundamentals: 'Beginner Basics',
+        startGlossary: 'Glossary',
         kpiOverall: 'Overall Readiness',
         kpiAcc: 'Answer Accuracy',
         kpiExam: 'Average Exam Score',
         kpiMistakes: 'Weak Spots / Mistakes',
-        calendarTitle: '🗓️ Full Study Calendar',
+        calendarTitle: 'Full Study Calendar',
         durationLabel: 'How many study days? (Choose or add days):',
         addDaysBtn: '+ Add 3 Days',
         customDaysLabel: 'Study Days (1 - 60):',
         openDayLessons: 'Open Day Lessons →',
-        correctMsg: '🎉 Correct Answer!',
-        wrongMsg: '❌ Incorrect — Added to Weak Spots & Review',
+        correctMsg: 'Correct Answer!',
+        wrongMsg: 'Incorrect — Added to Weak Spots & Review',
         confirmBtn: 'Submit Answer',
         nextScenario: 'Next Scenario →',
         nextLessonBtn: 'Next Lesson →',
@@ -1577,10 +1667,10 @@
         shareDesc: 'Share the platform link while preserving authorship credit and disclaimer.',
         waBtn: 'Share on WhatsApp',
         copyBtn: 'Copy Invite Message',
-        dockTimerLabel: '⏱️ Study Timer:',
-        dockStart: '▶ Start Timer',
-        dockPause: '⏸ Pause Timer',
-        dockReset: '↺ Reset Timer',
+        dockTimerLabel: 'Study Timer:',
+        dockStart: 'Start Timer',
+        dockPause: 'Pause Timer',
+        dockReset: 'Reset Timer',
         eliminateBtn: 'Strike',
         scenarioTag: 'Workplace Scenario • Technical Decision'
       },
@@ -1591,53 +1681,53 @@
         themeAuto: 'تلقائي',
         themeLight: 'فاتح',
         themeDark: 'داكن',
-        authBadge: '✨ دخول مباشر بالاسم فقط',
+        authBadge: 'دخول مباشر بالاسم فقط',
         authTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي',
         authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
-        authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
+        authNote: '<strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
         authNameLabel: 'الاسم / Name (اكتب اسمك للبدء وحفظ التقدم)',
         authNamePlaceholder: 'مثال: نورة الشهراني',
         authSubmit: 'دخول إلى المنصة / Enter →',
         authNameError: 'يرجى كتابة الاسم (حرفين على الأقل) للبدء وحفظ التقدم.',
         langPrefix: 'اللغة:',
-        kwOn: '🔑 مفاتيح الحل: مفعّل',
-        kwOff: '🔑 مفاتيح الحل: إيقاف',
-        shareBtn: '📤 مشاركة',
+        kwOn: 'مفاتيح الحل: مفعّل',
+        kwOff: 'مفاتيح الحل: إيقاف',
+        shareBtn: 'مشاركة',
         logoutBtn: 'تسجيل الخروج',
-        menuBtn: '☰ القائمة',
+        menuBtn: 'القائمة',
         readinessLabel: 'الجاهزية للاختبار',
         savedLabel: 'محفوظ',
         nav: {
-          dashboard: '📊 لوحة التحكم والتقويم الدراسي',
-          weakness: '🎯 نقاط الضعف وما يجب مراجعته',
-          guide: '🧭 طبيعة الاختبار و6 خطوات الحل',
-          curriculum: '📚 المناهج / الدروس (7 مجالات)',
-          aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
-          glossary: '📖 المصطلحات التقنية',
-          scenarios: '🎯 تدريب السيناريوهات الواقعية',
-          keywords: '🔑 دليل مفاتيح الحل السريع',
-          deployment: '🚀 ماستر كلاس النشر و MLOps',
-          exams: '🏆 محاكي الاختبارات الحضورية',
-          finalreview: '✅ المراجعة النهائية (محاور + مصطلحات)',
-          progress: '📈 متابعة التقدم والنسخ الاحتياطي'
+          dashboard: 'لوحة التحكم والتقويم الدراسي',
+          weakness: 'نقاط الضعف وما يجب مراجعته',
+          guide: 'طبيعة الاختبار و6 خطوات الحل',
+          curriculum: 'المناهج / الدروس (7 مجالات)',
+          aifundamentals: 'أساسيات الذكاء للمبتدئين',
+          glossary: 'المصطلحات التقنية',
+          scenarios: 'تدريب السيناريوهات الواقعية',
+          keywords: 'دليل مفاتيح الحل السريع',
+          deployment: 'ماستر كلاس النشر و MLOps',
+          exams: 'محاكي الاختبارات الحضورية',
+          finalreview: 'المراجعة النهائية (محاور + مصطلحات)',
+          progress: 'متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 120 سؤالاً (3 ساعات) / محاكي 140 سؤالاً • سيناريوهات عملية',
         heroTitle: 'الاستعداد العملي لشارة مهندس الذكاء الاصطناعي (SDAIA)',
         heroDesc: 'افهم المفهوم والفرق بعمق بعيداً عن الحفظ المجرد، مع مراجعة الأخطاء في نهاية المحاكي وشرح سبب صحة الإجابة.',
         startCurriculum: 'بدء المناهج / الدروس الآن ←',
-        startFundamentals: '🧠 أساسيات المبتدئين',
-        startGlossary: '📖 المصطلحات التقنية',
+        startFundamentals: 'أساسيات المبتدئين',
+        startGlossary: 'المصطلحات التقنية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'نقاط الضعف / الأخطاء',
-        calendarTitle: '🗓️ التقويم الدراسي الكامل',
+        calendarTitle: 'التقويم الدراسي الكامل',
         durationLabel: 'كم مدة الدراسة؟ (اختيار أو زيادة عدد الأيام):',
         addDaysBtn: '+ زيادة 3 أيام',
         customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
         openDayLessons: 'فتح دروس هذا اليوم ←',
-        correctMsg: '🎉 إجابة صحيحة!',
-        wrongMsg: '❌ إجابة خاطئة — أضيفت لنقاط الضعف والمراجعة',
+        correctMsg: 'إجابة صحيحة!',
+        wrongMsg: 'إجابة خاطئة — أضيفت لنقاط الضعف والمراجعة',
         confirmBtn: 'تأكيد الإجابة',
         nextScenario: 'السيناريو التالي ←',
         nextLessonBtn: 'الدرس القادم / Next Lesson ←',
@@ -1645,10 +1735,10 @@
         shareDesc: 'مشاركة رابط المنصة مع حفظ حقوق الإعداد وإخلاء المسؤولية.',
         waBtn: 'مشاركة عبر واتساب',
         copyBtn: 'نسخ رسالة الدعوة',
-        dockTimerLabel: '⏱️ مؤقت المذاكرة:',
-        dockStart: '▶ تشغيل المؤقت',
-        dockPause: '⏸ إيقاف المؤقت',
-        dockReset: '↺ تصفير المؤقت',
+        dockTimerLabel: 'مؤقت المذاكرة:',
+        dockStart: 'تشغيل المؤقت',
+        dockPause: 'إيقاف المؤقت',
+        dockReset: 'تصفير المؤقت',
         eliminateBtn: 'شطب',
         scenarioTag: 'سيناريو واقعي من تجارب المختبرين'
       }
@@ -1670,6 +1760,49 @@
     function T() {
       if (languageMode === 'mix') return combineLanguageStrings(UI_STRINGS.ar, UI_STRINGS.en);
       return UI_STRINGS[languageMode] || UI_STRINGS.ar;
+    }
+
+    const NAV_ICONS = {
+      dashboard: 'grid', weakness: 'target', guide: 'compass', curriculum: 'book',
+      aifundamentals: 'spark', glossary: 'book-open', scenarios: 'route',
+      keywords: 'key', deployment: 'rocket', exams: 'award',
+      finalreview: 'check', progress: 'chart'
+    };
+
+    const ICON_SHAPES = {
+      grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',
+      target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z"/>',
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+      spark: '<path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>',
+      'book-open': '<path d="M12 7v14"/><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23V5.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5A2.5 2.5 0 0 1 21 23V5.5Z"/>',
+      route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h3a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3"/><path d="m16 9 1.5-1.5L19 9"/>',
+      key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/>',
+      rocket: '<path d="M14 5c2.5-2.5 5.5-2 5.5-2S20 6 17.5 8.5L12 14l-4-4 6-5Z"/><path d="m12 14-1 5-3-3-5-1 5-2"/><path d="M6 18c-1.5.5-2 2-2 2s1.5-.5 2-2Z"/>',
+      award: '<circle cx="12" cy="8" r="5"/><path d="m8 12-1 9 5-3 5 3-1-9"/><path d="m10 8 1.3 1.3L14 7"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      chart: '<path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>',
+      user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+      share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>',
+      menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+      lightbulb: '<path d="M9 18h6M10 22h4"/><path d="M8.2 14.5A7 7 0 1 1 15.8 14.5c-.9.7-1.3 1.5-1.5 2.5h-4.6c-.2-1-.6-1.8-1.5-2.5Z"/>',
+      pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+      warning: '<path d="m12 3 9 17H3L12 3Z"/><path d="M12 9v5M12 17h.01"/>',
+      image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+      search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+      ruler: '<path d="m4 16 12-12 5 5-12 12-5-5Z"/><path d="m13 7 3 3M10 10l2 2M7 13l3 3"/>',
+      close: '<path d="m6 6 12 12M18 6 6 18"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      play: '<path d="m8 5 11 7-11 7V5Z"/>',
+      pause: '<path d="M8 5v14M16 5v14"/>',
+      reset: '<path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 5v6h6"/>',
+      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+    };
+
+    function iconSvg(name, className = 'ui-icon') {
+      const shape = ICON_SHAPES[name];
+      if (!shape) return '';
+      return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${shape}</svg>`;
     }
 
     // =========================================================================
@@ -3005,12 +3138,12 @@
     function updateBottomDock() {
       const t = T();
       const sec = userProgress ? userProgress.studySeconds : 0;
-      document.getElementById('dock-timer-label').textContent = t.dockTimerLabel;
+      document.getElementById('dock-timer-label').innerHTML = `${iconSvg('clock')} ${escapeHtml(t.dockTimerLabel)}`;
       document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
       document.getElementById('dock-days-badge').textContent =
         languageMode === 'en' ? `${studyDurationDays} Calendar Days` : `تقويم ${studyDurationDays} أيام`;
-      document.getElementById('dock-toggle-btn').textContent = timerRunning ? t.dockPause : t.dockStart;
-      document.getElementById('dock-reset-btn').textContent = t.dockReset;
+      document.getElementById('dock-toggle-btn').innerHTML = `${iconSvg(timerRunning ? 'pause' : 'play')} ${escapeHtml(timerRunning ? t.dockPause : t.dockStart)}`;
+      document.getElementById('dock-reset-btn').innerHTML = `${iconSvg('reset')} ${escapeHtml(t.dockReset)}`;
     }
 
     function toggleStudyTimer() {
@@ -3061,35 +3194,35 @@
       });
       document.getElementById('auth-brand-title').textContent = t.brandTitle;
       document.getElementById('auth-brand-sub').textContent = t.brandSub;
-      document.getElementById('auth-badge').textContent = t.authBadge;
+      document.getElementById('auth-badge').innerHTML = `${iconSvg('user')} ${escapeHtml(t.authBadge)}`;
       document.getElementById('auth-card-title').textContent = t.authTitle;
       document.getElementById('auth-card-desc').textContent = t.authDesc;
-      document.getElementById('auth-note-box').innerHTML = t.authNote;
+      document.getElementById('auth-note-box').innerHTML = `${iconSvg('lightbulb')} ${t.authNote}`;
       document.getElementById('auth-name-label').textContent = t.authNameLabel;
       document.getElementById('auth-name-input').placeholder = t.authNamePlaceholder;
-      document.getElementById('auth-submit-btn').textContent = t.authSubmit;
+      document.getElementById('auth-submit-btn').innerHTML = `${escapeHtml(t.authSubmit)} ${iconSvg('arrow')}`;
       document.getElementById('auth-footer-text').textContent = t.copyright;
 
-      document.getElementById('mobile-menu-btn').textContent = t.menuBtn;
+      document.getElementById('mobile-menu-btn').innerHTML = `${iconSvg('menu')} ${escapeHtml(t.menuBtn)}`;
       document.getElementById('app-brand-title').textContent = t.brandTitle;
       document.getElementById('app-brand-sub').textContent = t.brandSub;
       document.getElementById('lang-label-prefix').textContent = t.langPrefix;
-      document.getElementById('btn-share-top').textContent = t.shareBtn;
-      document.getElementById('btn-logout').textContent = t.logoutBtn;
+      document.getElementById('btn-share-top').innerHTML = `${iconSvg('share')} ${escapeHtml(t.shareBtn)}`;
+      document.getElementById('btn-logout').innerHTML = `${iconSvg('user')} ${escapeHtml(t.logoutBtn)}`;
       document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
       document.getElementById('sidebar-copyright').textContent = t.copyright;
       document.getElementById('main-footer-text').textContent = t.copyright;
 
       document.getElementById('share-modal-title').textContent = t.shareTitle;
       document.getElementById('share-modal-desc').textContent = t.shareDesc;
-      document.getElementById('wa-share-link').textContent = t.waBtn;
-      document.getElementById('btn-copy-invite').textContent = t.copyBtn;
+      document.getElementById('wa-share-link').innerHTML = `${iconSvg('share')} ${escapeHtml(t.waBtn)}`;
+      document.getElementById('btn-copy-invite').innerHTML = `${iconSvg('book')} ${escapeHtml(t.copyBtn)}`;
 
       const navContainer = document.getElementById('sidebar-nav');
       const tabKeys = ['dashboard', 'weakness', 'guide', 'curriculum', 'aifundamentals', 'glossary', 'scenarios', 'keywords', 'deployment', 'exams', 'finalreview', 'progress'];
       navContainer.innerHTML = tabKeys.map(k => `
         <button type="button" class="nav-btn ${activeTab === k ? 'active' : ''}" data-tab="${k}" onclick="switchTab('${k}')">
-          ${t.nav[k]}
+          <span class="nav-label">${iconSvg(NAV_ICONS[k])}${escapeHtml(t.nav[k])}</span>
         </button>
       `).join('');
 
@@ -3168,7 +3301,7 @@
     function updateHeaderStatus() {
       if (!currentUser || !userProgress) return;
       const t = T();
-      document.getElementById('user-status-badge').textContent = '👤 ' + currentUser.displayName + ' • ' + t.savedLabel + ' ✓';
+      document.getElementById('user-status-badge').innerHTML = `${iconSvg('user')} ${escapeHtml(currentUser.displayName)} • ${escapeHtml(t.savedLabel)} ${iconSvg('check')}`;
       const stats = computeStats();
       document.getElementById('sidebar-readiness-text').textContent = stats.overall + '%';
       document.getElementById('sidebar-readiness-bar').style.width = stats.overall + '%';
@@ -3179,12 +3312,12 @@
       let html = '';
       if (q.contextAr || q.contextEn) {
         const ctxLabel = languageMode === 'en' ? q.contextEn : (languageMode === 'ar' ? q.contextAr : `${q.contextAr} • ${q.contextEn}`);
-        html += `<div style="margin-bottom: 10px;"><span class="scenario-meta">📌 ${t.scenarioTag}: ${escapeHtml(ctxLabel)}</span></div>`;
+        html += `<div style="margin-bottom: 10px;"><span class="scenario-meta">${iconSvg('pin')} ${escapeHtml(t.scenarioTag)}: ${escapeHtml(ctxLabel)}</span></div>`;
       }
       if (languageMode === 'en') {
         html += `<div class="en-box">${escapeHtml(q.questionEn)}</div>`;
         if (keywordMode && q.instantClue) {
-          html += `<div class="clue-box">🔑 Key clue: ${escapeHtml(q.instantClue)}</div>`;
+          html += `<div class="clue-box">${iconSvg('key')} Key clue: ${escapeHtml(q.instantClue)}</div>`;
         }
       } else if (languageMode === 'ar') {
         html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
@@ -3192,7 +3325,7 @@
         html += `<div class="en-box">${highlightKeywords(q.questionEn, q.keywords)}</div>`;
         html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
         if (keywordMode && q.instantClue) {
-          html += `<div class="clue-box">🔑 ${escapeHtml(languageMode === 'mix' ? 'مفتاح الحل السريع / Key clue' : 'مفتاح الحل السريع')}: ${escapeHtml(q.instantClue)}</div>`;
+          html += `<div class="clue-box">${iconSvg('key')} ${escapeHtml(languageMode === 'mix' ? 'مفتاح الحل السريع / Key clue' : 'مفتاح الحل السريع')}: ${escapeHtml(q.instantClue)}</div>`;
         }
       }
       return html;
@@ -3360,7 +3493,7 @@
       document.getElementById('auth-lang-en').classList.toggle('active', languageMode === 'en');
 
       const kwBtn = document.getElementById('btn-kw-mode');
-      kwBtn.textContent = keywordMode ? t.kwOn : t.kwOff;
+      kwBtn.innerHTML = `${iconSvg('key')} ${escapeHtml(keywordMode ? t.kwOn : t.kwOff)}`;
       kwBtn.className = keywordMode ? 'btn-primary' : 'btn-secondary';
       kwBtn.style.padding = '7px 12px';
       kwBtn.style.fontSize = '0.78rem';
@@ -3394,6 +3527,8 @@
 
     let dashboardCountersAnimated = false;
     let revealObserver = null;
+    let counterObserver = null;
+    let lastRenderedTab = null;
 
     function prefersReducedMotion() {
       return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3401,36 +3536,57 @@
 
     function animateCounters(container) {
       const counters = container.querySelectorAll('[data-count-to]');
-      counters.forEach(counter => {
-        const target = Number(counter.dataset.countTo);
-        const suffix = counter.dataset.countSuffix || '';
-        if (!Number.isFinite(target) || prefersReducedMotion()) {
-          counter.textContent = `${counter.dataset.countTo}${suffix}`;
-          return;
-        }
+      if (counterObserver) counterObserver.disconnect();
+      if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        counters.forEach(counter => {
+          counter.textContent = `${counter.dataset.countTo}${counter.dataset.countSuffix || ''}`;
+        });
+        return;
+      }
 
-        const duration = 680;
-        let startTime = null;
-        const tick = timestamp => {
-          if (startTime === null) startTime = timestamp;
-          const progress = Math.min(1, (timestamp - startTime) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          counter.textContent = `${Math.round(target * eased)}${suffix}`;
-          if (progress < 1) window.requestAnimationFrame(tick);
-        };
-        window.requestAnimationFrame(tick);
+      counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const counter = entry.target;
+          counterObserver.unobserve(counter);
+          const target = Number(counter.dataset.countTo);
+          const suffix = counter.dataset.countSuffix || '';
+          if (!Number.isFinite(target)) {
+            counter.textContent = `${counter.dataset.countTo}${suffix}`;
+            return;
+          }
+
+          const duration = 680;
+          let startTime = null;
+          const tick = timestamp => {
+            if (startTime === null) startTime = timestamp;
+            const progress = Math.min(1, (timestamp - startTime) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (progress < 1) window.requestAnimationFrame(tick);
+          };
+          window.requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.25 });
+
+      counters.forEach(counter => {
+        counter.textContent = `0${counter.dataset.countSuffix || ''}`;
+        counterObserver.observe(counter);
       });
     }
 
     function revealContent(container) {
       if (revealObserver) revealObserver.disconnect();
-      const revealItems = container.querySelectorAll('.card, .domain-block-card, .detail-list-item');
+      const revealItems = container.querySelectorAll('.hero-banner, .card, .domain-block-card, .detail-list-item, section');
       if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
         revealItems.forEach(item => item.classList.add('is-visible'));
         return;
       }
 
-      revealItems.forEach(item => item.classList.add('reveal-on-scroll'));
+      revealItems.forEach((item, index) => {
+        item.style.setProperty('--reveal-delay', `${(index % 5) * 62}ms`);
+        item.classList.add('reveal-on-scroll');
+      });
       revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -3442,8 +3598,24 @@
       revealItems.forEach(item => revealObserver.observe(item));
     }
 
+    function updateVisitorBadge() {
+      const value = document.getElementById('busuanzi_value_site_uv');
+      const badge = document.getElementById('visitor-badge');
+      const label = document.getElementById('visitor-count-label');
+      if (!value || !badge || !label) return;
+      const visits = Number.parseInt(value.textContent.replace(/[^\d]/g, ''), 10);
+      if (!Number.isFinite(visits) || visits <= 100) return;
+
+      label.textContent = languageMode === 'en'
+        ? `More than ${visits} learners have benefited from the platform`
+        : `استفاد من المنصة أكثر من ${visits} متعلم`;
+      badge.style.removeProperty('display');
+      badge.classList.add('is-visible');
+    }
+
     function renderView(skipReveal = false) {
       const container = document.getElementById('view-container');
+      const previousTab = lastRenderedTab;
       if (activeTab === 'dashboard') container.innerHTML = renderDashboard();
       else if (activeTab === 'weakness') container.innerHTML = renderWeaknessDiagnostics();
       else if (activeTab === 'guide') container.innerHTML = renderExamGuide();
@@ -3457,6 +3629,14 @@
       else if (activeTab === 'finalreview') container.innerHTML = renderFinalReview();
       else if (activeTab === 'progress') container.innerHTML = renderProgress();
 
+      if (previousTab && previousTab !== activeTab && !prefersReducedMotion()) {
+        container.classList.remove('view-transition-enter');
+        void container.offsetWidth;
+        container.classList.add('view-transition-enter');
+        window.setTimeout(() => container.classList.remove('view-transition-enter'), 360);
+      }
+      lastRenderedTab = activeTab;
+
       if (skipReveal) {
         if (revealObserver) revealObserver.disconnect();
       } else {
@@ -3465,9 +3645,10 @@
       if (activeTab === 'dashboard' && !dashboardCountersAnimated) {
         animateCounters(container);
         dashboardCountersAnimated = true;
-      } else if (activeTab === 'exams' && examState.status === 'report') {
+      } else if ((activeTab === 'exams' && examState.status === 'report') || activeTab === 'progress') {
         animateCounters(container);
       }
+      updateVisitorBadge();
     }
 
     // -------------------------------------------------------------------------
@@ -3619,7 +3800,7 @@
               `).join('')}
             </div>
             <div class="clue-box" style="margin-bottom: 0;">
-              🏅 ${escapeHtml(localizedText(EXAM_GUIDE_DATA.levelsTextAr, EXAM_GUIDE_DATA.levelsTextEn))}
+              ${iconSvg('award')} ${escapeHtml(localizedText(EXAM_GUIDE_DATA.levelsTextAr, EXAM_GUIDE_DATA.levelsTextEn))}
             </div>
           </div>
 
@@ -3634,7 +3815,7 @@
               </div>
             `).join('')}
             <div class="ar-box" style="margin-top: 10px; margin-bottom: 0;">
-              <strong>✅ ${languageMode === 'en' ? 'Before Submitting:' : 'قبل التسليم:'}</strong>
+              <strong>${iconSvg('check')} ${languageMode === 'en' ? 'Before Submitting:' : 'قبل التسليم:'}</strong>
               ${escapeHtml(localizedText(EXAM_GUIDE_DATA.finalCheckAr, EXAM_GUIDE_DATA.finalCheckEn))}
             </div>
           </div>
@@ -3697,10 +3878,10 @@
                     <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 8px;">${escapeHtml(title)}</h3>
                     <p style="font-size: 0.88rem; margin-bottom: 10px;">${escapeHtml(summary)}</p>
                     <div class="detail-list-item" style="margin-bottom: 10px; font-size: 0.84rem;">
-                      <strong>💡 ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفهم:'}</strong> ${escapeHtml(analogy)}
+                      <strong>${iconSvg('lightbulb')} ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفهم:'}</strong> ${escapeHtml(analogy)}
                     </div>
                   </div>
-                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(localizedText(b.simpleAr, b.clueAr))}</div>` : ''}
+                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">${iconSvg('key')} ${escapeHtml(localizedText(b.simpleAr, b.clueAr))}</div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -3739,7 +3920,7 @@
                     <span class="badge">${d.code} • ${d.weight}</span>
                   </div>
                   <p style="font-size: 0.88rem; margin-bottom: 8px;">${escapeHtml(body)}</p>
-                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(languageMode === 'en' ? d.summaryEn : d.keyAr)}</div>` : ''}
+                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">${iconSvg('key')} ${escapeHtml(languageMode === 'en' ? d.summaryEn : d.keyAr)}</div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -3814,12 +3995,15 @@
             <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">${escapeHtml(currentUser.displayName)} • ${t.heroTag}</div>
             <h1 style="font-size: 1.5rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
             <p style="font-size: 0.88rem; color: var(--muted);">${t.heroDesc}</p>
+            <div id="visitor-badge" class="visitor-badge" style="display: none;">
+              ${iconSvg('user')} <span id="visitor-count-label"></span>
+            </div>
             <div class="hero-actions-stack">
               <button type="button" class="btn-primary" onclick="goToCurriculum();">${t.startCurriculum}</button>
               <div class="hero-sub-row">
-                <button type="button" class="btn-secondary" onclick="switchTab('weakness');">🎯 ${languageMode === 'en' ? 'Weaknesses & Revisit' : 'نقاط الضعف وما يجب مراجعته'}</button>
-                <button type="button" class="btn-secondary" onclick="switchTab('guide');">🧭 ${languageMode === 'en' ? 'Exam Guide & 6 Steps' : 'طبيعة الاختبار و6 خطوات الحل'}</button>
-                <button type="button" class="btn-secondary" onclick="switchTab('glossary');">${t.startGlossary}</button>
+                <button type="button" class="btn-secondary" onclick="switchTab('weakness');">${iconSvg('target')} ${languageMode === 'en' ? 'Weaknesses & Revisit' : 'نقاط الضعف وما يجب مراجعته'}</button>
+                <button type="button" class="btn-secondary" onclick="switchTab('guide');">${iconSvg('compass')} ${languageMode === 'en' ? 'Exam Guide & 6 Steps' : 'طبيعة الاختبار و6 خطوات الحل'}</button>
+                <button type="button" class="btn-secondary" onclick="switchTab('glossary');">${iconSvg('book-open')} ${t.startGlossary}</button>
               </div>
             </div>
           </div>
@@ -3924,7 +4108,7 @@
               const done = userProgress.completedTasks.includes(tid);
               return `
                 <button type="button" class="option-btn ${done ? 'correct' : ''}" style="width: 100%; margin-bottom: 8px;" onclick="toggleTask('${tid}')">
-                  <span>${done ? '✅' : '⬜'}</span>
+                  <span>${iconSvg(done ? 'check' : 'grid')}</span>
                   <span style="${done ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${escapeHtml(taskText)}</span>
                 </button>
               `;
@@ -4086,7 +4270,7 @@
       const q = lesson.quiz;
       const nextLabel = nextTarget
         ? (en ? `Next Lesson (${nextTarget.domainCode}): ${nextTarget.titleEn} →` : (ar ? `الدرس القادم (${nextTarget.domainCode}): ${nextTarget.titleAr} ←` : `Next Lesson: ${nextTarget.titleEn} / الدرس القادم: ${nextTarget.titleAr} →`))
-        : (en ? 'Last Lesson Reached ✓' : (ar ? 'تم الوصول لآخر درس في المنهج ✓' : 'Last Lesson Reached / تم الوصول لآخر درس ✓'));
+        : (en ? 'Last Lesson Reached' : (ar ? 'تم الوصول لآخر درس في المنهج' : 'Last Lesson Reached / تم الوصول لآخر درس'));
       const back = `<button type="button" class="btn-secondary" onclick="selectedLessonId=null; lessonChoice=null; lessonSubmitted=false; renderView();">${en ? '← Back to Curriculum' : (ar ? '→ العودة إلى المناهج' : '← Back to Curriculum / العودة إلى المناهج')}</button>`;
       let quizHtml = '';
       if (q) {
@@ -4104,19 +4288,19 @@
               ${!lessonSubmitted ? `<button type="button" class="elim-btn" onclick="toggleEliminateOption('${q.id}', ${idx})">${t.eliminateBtn}</button>` : ''}</div>`;
           }).join('')}
           ${!lessonSubmitted ? `<button type="button" class="btn-primary" style="width:100%;margin-top:6px;" ${lessonChoice === null ? 'disabled' : ''} onclick="submitLessonQuiz('${q.id}', '${dom.id}', ${q.correct})">${t.confirmBtn}</button>`
-          : `<div class="ar-box" style="margin-top:10px;"><strong>${lessonChoice === q.correct ? t.correctMsg : t.wrongMsg}</strong><p style="margin-top:4px;white-space:pre-line;">${escapeHtml(expl)}</p></div>`}
+          : `<div class="ar-box ${lessonChoice === q.correct ? 'celebration' : ''}" style="margin-top:10px;"><strong>${iconSvg(lessonChoice === q.correct ? 'check' : 'close')} ${escapeHtml(lessonChoice === q.correct ? t.correctMsg : t.wrongMsg)}</strong><p style="margin-top:4px;white-space:pre-line;">${escapeHtml(expl)}</p></div>`}
         </div>`;
       }
       return `<div style="max-width: 920px; margin: 0 auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">${back}
-          <button type="button" class="${isDone ? 'btn-primary' : 'btn-accent'}" onclick="toggleLessonDone('${lesson.id}')">${isDone ? localizedText('مكتمل ✓', 'Completed ✓') : localizedText('تحديد كمكتمل ✓', 'Mark Completed ✓')}</button></div>
+          <button type="button" class="${isDone ? 'btn-primary' : 'btn-accent'}" onclick="toggleLessonDone('${lesson.id}')">${iconSvg(isDone ? 'check' : 'book-open')} ${isDone ? localizedText('مكتمل', 'Completed') : localizedText('تحديد كمكتمل', 'Mark Completed')}</button></div>
         <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="badge">${dom.code} (${dom.weight})</span>
           <span class="badge">${en ? `Lesson ${flatPos} of ${flat.length}` : (ar ? `الدرس ${flatPos} من ${flat.length}` : `Lesson ${flatPos} / الدرس ${flatPos} of ${flat.length}`)}</span></div>
           <h2 style="font-size:1.3rem;font-weight:900;margin-top:10px;">${escapeHtml(title)}</h2></div>
 
-        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:8px;">⚡ ${localizedText('الخلاصة بسرعة', 'The Gist')}</h3>
-          ${lesson.mn && (languageMode !== 'ar' || lesson.mn.ar) ? `<div class="lx-mn" style="margin:0 0 10px;">💡 ${localizedText('حيلة للتذكر:', 'Memory trick:')} ${bi(lesson.mn)}</div>` : ''}
+        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:8px;">${iconSvg('spark')} ${localizedText('الخلاصة بسرعة', 'The Gist')}</h3>
+          ${lesson.mn && (languageMode !== 'ar' || lesson.mn.ar) ? `<div class="lx-mn" style="margin:0 0 10px;">${iconSvg('lightbulb')} ${localizedText('حيلة للتذكر:', 'Memory trick:')} ${bi(lesson.mn)}</div>` : ''}
           ${lesson.simple.map((s, i) => {
             const detail = localizedGenSummary(lesson.rows[i], s.v);
             const summary = languageMode === 'en'
@@ -4124,11 +4308,11 @@
               : (languageMode === 'ar' ? detail.ar : `${cutTxt(detail.ar, 72)} — ${cutTxt(detail.en, 72)}`);
             return `<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--border);"><span class="lesson-section-num" style="flex-shrink:0;width:24px;height:24px;font-size:.76rem;margin:0;">${i + 1}</span><div style="font-size:.88rem;line-height:1.7;"><strong style="color:var(--primary);unicode-bidi:plaintext;">${escapeHtml(localizedGenLabel(lesson, i))}</strong> — ${escapeHtml(cutTxt(summary, languageMode === 'mix' ? 160 : 120))}</div></div>`;
           }).join('')}
-          ${lesson.trap && (languageMode !== 'ar' || lesson.trap.ar) ? `<div class="lx-trap">⚠️ ${localizedText('فخ الاختبار:', 'Exam trap:')} ${bi(lesson.trap)}</div>` : ''}</div>
+          ${lesson.trap && (languageMode !== 'ar' || lesson.trap.ar) ? `<div class="lx-trap">${iconSvg('warning')} ${localizedText('فخ الاختبار:', 'Exam trap:')} ${bi(lesson.trap)}</div>` : ''}</div>
 
-        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:4px;">🖼️ ${localizedText('رسم يثبّت الفكرة', 'Quick Diagram')}</h3>${genSvg(lesson.labels.map((_, index) => localizedGenLabel(lesson, index)))}</div>
+        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:4px;">${iconSvg('image')} ${localizedText('رسم يثبّت الفكرة', 'Quick Diagram')}</h3>${genSvg(lesson.labels.map((_, index) => localizedGenLabel(lesson, index)))}</div>
 
-        <div class="card"><button type="button" class="btn-secondary" style="width:100%;" onclick="genShowOrig=!genShowOrig; renderView();">${genShowOrig ? (en ? 'Hide original text ▲' : 'إخفاء الشرح الأصلي ▲') : (en ? '📖 Show full original text ▼' : '📖 عرض الشرح الأصلي كاملاً ▼')}</button>
+        <div class="card"><button type="button" class="btn-secondary" style="width:100%;" onclick="genShowOrig=!genShowOrig; renderView();">${genShowOrig ? (en ? 'Hide original text ▲' : 'إخفاء الشرح الأصلي ▲') : `${iconSvg('book-open')} ${en ? 'Show full original text ▼' : 'عرض الشرح الأصلي كاملاً ▼'}`}</button>
           ${genShowOrig ? `<div style="margin-top:12px;">${lesson.rows.map(r => {
             const enBox = r.en ? `<div class="en-box" style="margin-bottom:6px;">${escapeHtml(r.en)}</div>` : '';
             const arBox = `<div class="ar-box">${escapeHtml(r.ar)}</div>`;
@@ -4159,7 +4343,7 @@
           ? (languageMode === 'en'
               ? `Next Lesson (${nextTarget.domainCode}): ${nextTarget.titleEn} →`
               : `الدرس القادم (${nextTarget.domainCode}): ${nextTarget.titleAr} ←`)
-          : (languageMode === 'en' ? 'Last Lesson Reached ✓' : 'تم الوصول لآخر درس في المنهج ✓');
+          : (languageMode === 'en' ? 'Last Lesson Reached' : 'تم الوصول لآخر درس في المنهج');
 
         return `
           <div style="max-width: 920px; margin: 0 auto;">
@@ -4168,7 +4352,7 @@
                 ${languageMode === 'en' ? '← Back to Curriculum' : '→ العودة إلى المناهج'}
               </button>
               <button type="button" class="${isDone ? 'btn-primary' : 'btn-accent'}" onclick="toggleLessonDone('${lesson.id}')">
-                ${isDone ? (languageMode === 'en' ? 'Completed ✓' : 'مكتمل ✓') : (languageMode === 'en' ? 'Mark Completed ✓' : 'تحديد كمكتمل ✓')}
+                ${iconSvg(isDone ? 'check' : 'book-open')} ${isDone ? (languageMode === 'en' ? 'Completed' : 'مكتمل') : (languageMode === 'en' ? 'Mark Completed' : 'تحديد كمكتمل')}
               </button>
             </div>
 
@@ -4195,12 +4379,12 @@
               ${renderBilingualText(lesson.conceptAr, lesson.conceptEn)}
               ${(lesson.diffBoxAr || lesson.diffBoxEn) ? `
                 <div class="diff-callout">
-                  <strong>🔍 ${localizedText('الفرق الذي يرسّخ الفهم:', 'Key Difference to Grasp:')}</strong>
+                  <strong>${iconSvg('search')} ${localizedText('الفرق الذي يرسّخ الفهم:', 'Key Difference to Grasp:')}</strong>
                   <div style="margin-top: 4px;">${escapeHtml(languageMode === 'mix' ? lesson.diffBoxAr : (languageMode === 'en' ? lesson.diffBoxEn : lesson.diffBoxAr))}</div>
                   ${languageMode === 'mix' && lesson.diffBoxEn ? `<div class="bilingual-sub" style="margin-top: 6px; padding-top: 6px;">${escapeHtml(lesson.diffBoxEn)}</div>` : ''}
                 </div>
               ` : ''}
-              ${lesson.formulaEn ? `<div class="formula-box"><strong>📐 ${localizedText('المعادلة الأساسية:', 'Key Formula:')}</strong><br/>${escapeHtml(lesson.formulaEn)}</div>` : ''}
+              ${lesson.formulaEn ? `<div class="formula-box"><strong>${iconSvg('ruler')} ${localizedText('المعادلة الأساسية:', 'Key Formula:')}</strong><br/>${escapeHtml(lesson.formulaEn)}</div>` : ''}
             </div>
 
             <div class="card">
@@ -4269,7 +4453,7 @@
                 <span class="lesson-section-num">9</span>${localizedText('مفاتيح الحل السريع', 'Keyword Clues')}
               </h3>
               <div class="clue-box" style="margin-bottom: 0;">
-                🔑 ${escapeHtml(localizedText(lesson.examKeywordsAr, lesson.examKeywordsEn))}
+                ${iconSvg('key')} ${escapeHtml(localizedText(lesson.examKeywordsAr, lesson.examKeywordsEn))}
               </div>
             </div>
 
@@ -4380,7 +4564,7 @@
                       <div style="background: var(--surface-2); border: 1px solid var(--border); padding: 14px 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
                         <div>
                           <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary);">
-                            ${languageMode === 'en' ? `Lesson ${idx + 1}` : `الدرس ${idx + 1}`} • ${dur} ${done ? '• ✓' : ''}
+                            ${languageMode === 'en' ? `Lesson ${idx + 1}` : `الدرس ${idx + 1}`} • ${dur} ${done ? iconSvg('check') : ''}
                           </div>
                           <div style="font-weight: 800; font-size: 0.96rem; margin-top: 2px;">${escapeHtml(lTitle)}</div>
                         </div>
@@ -4470,8 +4654,8 @@
             ${!scSubmitted ? `
               <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${scChoice === null ? 'disabled' : ''} onclick="scSubmitted=true; recordAnswer('${sc.id}', '${sc.domainId}', scChoice === ${sc.correct}); renderView();">${t.confirmBtn}</button>
             ` : `
-              <div class="ar-box" style="margin-top: 12px;">
-                <strong>${scChoice === sc.correct ? t.correctMsg : t.wrongMsg}</strong>
+              <div class="ar-box ${scChoice === sc.correct ? 'celebration' : ''}" style="margin-top: 12px;">
+                <strong>${iconSvg(scChoice === sc.correct ? 'check' : 'close')} ${escapeHtml(scChoice === sc.correct ? t.correctMsg : t.wrongMsg)}</strong>
                 <p style="margin: 6px 0 10px;">${escapeHtml(expl)}</p>
                 <button type="button" class="btn-accent" onclick="scenarioIdx++; scChoice=null; scSubmitted=false; renderView();">${t.nextScenario}</button>
               </div>
@@ -4498,8 +4682,8 @@
             return `
               <div class="card" style="margin:0;">
                 <span class="badge">${k.domain}</span>
-                <div class="clue-box" style="margin-top: 8px; margin-bottom: 8px;">🔑 ${escapeHtml(keywordText)}</div>
-                <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">➔ ${escapeHtml(ansText)}</div>
+                <div class="clue-box" style="margin-top: 8px; margin-bottom: 8px;">${iconSvg('key')} ${escapeHtml(keywordText)}</div>
+                <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">${iconSvg('arrow')} ${escapeHtml(ansText)}</div>
               </div>
             `;
           }).join('')}
@@ -4586,7 +4770,7 @@
       const mistakes = (examState.report && examState.report.mistakes) || [];
       return `
         <div style="max-width: 920px; margin: 0 auto;">
-          <div class="card" style="text-align: center;">
+          <div class="card ${examState.report.score === 100 ? 'celebration' : ''}" style="text-align: center;">
             <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);"><span data-count-to="${examState.report.score}" data-count-suffix="%">${examState.report.score}%</span></div>
             <p style="font-size: 0.9rem; color: var(--muted); margin: 8px 0 14px;">
               ${languageMode === 'en'
@@ -4637,7 +4821,7 @@
                   </div>
 
                   <div class="diff-callout" style="margin-top: 6px; background: var(--surface);">
-                    <strong>💡 ${languageMode === 'en' ? 'Why It Is Correct:' : 'ليه الجواب هو الصح؟'}</strong>
+                    <strong>${iconSvg('lightbulb')} ${languageMode === 'en' ? 'Why It Is Correct:' : 'ليه الجواب هو الصح؟'}</strong>
                     <div style="margin-top: 4px; font-size: 0.86rem;">${escapeHtml(reasonText)}</div>
                   </div>
                 </div>
@@ -4716,7 +4900,7 @@
                 <strong style="color: var(--primary); display: block; margin-bottom: 6px;">${escapeHtml(heading)}</strong>
                 <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">${escapeHtml(desc)}</p>
                 <button type="button" class="${done ? 'btn-primary' : 'btn-secondary'}" style="font-size: 0.78rem;" onclick="toggleTermMastered('${item.id}')">
-                  ${done ? (languageMode === 'en' ? 'Mastered ✓' : 'متقن ✓') : (languageMode === 'en' ? 'Mark Mastered' : 'تحديد كمتقن')}
+                  ${iconSvg(done ? 'check' : 'book-open')} ${done ? (languageMode === 'en' ? 'Mastered' : 'متقن') : (languageMode === 'en' ? 'Mark Mastered' : 'تحديد كمتقن')}
                 </button>
               </div>
             `;
@@ -4756,7 +4940,7 @@
               <div style="margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800;">
                   <span>${d.code}: ${escapeHtml(title)} (${d.weight})</span>
-                  <span>${pct}% (${done}/${d.lessons.length})</span>
+                  <span><span data-count-to="${pct}" data-count-suffix="%">${pct}%</span> (${done}/${d.lessons.length})</span>
                 </div>
                 <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
               </div>
@@ -4780,14 +4964,50 @@
       renderView();
     }
 
+    let scrollProgressFrame = null;
+    function updateScrollProgress() {
+      if (scrollProgressFrame !== null) return;
+      scrollProgressFrame = window.requestAnimationFrame(() => {
+        const progress = document.getElementById('scroll-progress');
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percentage = scrollableHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+          : 0;
+        if (progress) progress.firstElementChild.style.width = `${percentage}%`;
+        scrollProgressFrame = null;
+      });
+    }
+
+    function initializeVisitorCounter() {
+      const value = document.getElementById('busuanzi_value_site_uv');
+      if (!value) return;
+      if ('MutationObserver' in window) {
+        new MutationObserver(updateVisitorBadge).observe(value, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      }
+
+      const counterScript = document.createElement('script');
+      counterScript.async = true;
+      counterScript.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+      counterScript.addEventListener('error', () => {});
+      document.head.append(counterScript);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       applyThemeMode();
       closeMobileSidebar();
       applyPageDirectionAndChrome();
+      updateScrollProgress();
       if (currentUser && currentUser.username) {
         loginSuccess(currentUser);
       }
     });
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress);
+    initializeVisitorCounter();
   
     // Dynamically adjust so fixed topbar never covers content
     function adjustTopbarPadding() {
