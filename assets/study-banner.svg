@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="title description">
+  <title id="title">أكاديمية مهندس الذكاء الاصطناعي — مساحة دراسة هادئة</title>
+  <desc id="description">رسم هندسي مسطح لمكتب دراسة مرتب يحتوي على حاسوب يعرض مخططاً وشبكة عصبية، تقويم وبطاقات مراجعة ومصباح وكوب قهوة V60.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F6F3"/>
+      <stop offset="1" stop-color="#DCE0DE"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B4647"/>
+      <stop offset="1" stop-color="#203839"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2B4647" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="620" rx="36" fill="url(#background)"/>
+  <circle cx="1280" cy="70" r="180" fill="#7E9A98" opacity=".10"/>
+  <circle cx="110" cy="560" r="210" fill="#7E9A98" opacity=".09"/>
+  <path d="M0 448h1440v172H0z" fill="#EAE6DF"/>
+  <path d="M0 448h1440" stroke="#D5D2CB" stroke-width="2"/>
+
+  <g fill="#7E9A98" opacity=".32">
+    <circle cx="500" cy="84" r="4"/><circle cx="530" cy="84" r="4"/><circle cx="560" cy="84" r="4"/>
+    <circle cx="128" cy="380" r="4"/><circle cx="158" cy="380" r="4"/><circle cx="188" cy="380" r="4"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="88" y="156" fill="#7E9A98" font-size="18" font-weight="800" letter-spacing="3">AI ENGINEER ACADEMY</text>
+    <text x="88" y="220" fill="#2B4647" font-size="42" font-weight="850">منصة التحضير لشارة</text>
+    <text x="88" y="274" fill="#2B4647" font-size="42" font-weight="850">مهندس الذكاء الاصطناعي</text>
+    <path d="M90 302h74" stroke="#7E9A98" stroke-width="5" stroke-linecap="round"/>
+    <text x="88" y="344" fill="#5C6364" font-size="19" font-weight="600">مساحة هادئة للتعلّم، التخطيط، والتقدّم خطوة بخطوة</text>
+    <text x="88" y="374" fill="#5C6364" font-size="16" font-weight="600">A calmer way to learn, plan, and make steady progress</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="497" y="142" width="466" height="288" rx="22" fill="#2B4647"/>
+    <rect x="515" y="160" width="430" height="250" rx="12" fill="url(#screen)"/>
+    <path d="M475 430h510l-38 30H514z" fill="#7E9A98"/>
+    <path d="M645 430h170l-12 12H657z" fill="#DCE0DE" opacity=".8"/>
+    <rect x="540" y="185" width="180" height="96" rx="10" fill="#F7F6F3" opacity=".98"/>
+    <path d="M562 256v-25l28-18 25 12 35-27 37 14" fill="none" stroke="#7E9A98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M558 264h144M558 243h144M558 222h144M558 201h144" stroke="#DCE0DE" stroke-width="1" opacity=".9"/>
+    <path d="M576 204v62M609 204v62M642 204v62M675 204v62" stroke="#DCE0DE" stroke-width="1" opacity=".65"/>
+    <circle cx="590" cy="231" r="4" fill="#2B4647"/><circle cx="615" cy="243" r="4" fill="#2B4647"/>
+    <circle cx="650" cy="216" r="4" fill="#2B4647"/><circle cx="687" cy="230" r="4" fill="#2B4647"/>
+
+    <rect x="742" y="185" width="179" height="96" rx="10" fill="#F7F6F3" opacity=".98"/>
+    <text x="757" y="204" fill="#2B4647" font-size="10" font-weight="800">NEURAL NETWORK</text>
+    <g stroke="#7E9A98" stroke-width="2" opacity=".85">
+      <path d="M770 222l36 16m-36 16 36-16m0 0 38-18m-38 18 38 18m0-36 38 18m-38 18 38-18"/>
+    </g>
+    <g fill="#2B4647" stroke="#F7F6F3" stroke-width="2">
+      <circle cx="770" cy="222" r="6"/><circle cx="770" cy="254" r="6"/>
+      <circle cx="806" cy="238" r="7"/><circle cx="844" cy="220" r="6"/>
+      <circle cx="844" cy="256" r="6"/><circle cx="882" cy="238" r="7"/>
+    </g>
+    <rect x="540" y="300" width="381" height="88" rx="10" fill="#DCE0DE" opacity=".15"/>
+    <text x="558" y="324" fill="#EAE6DF" font-size="11" font-weight="700">WEEKLY FOCUS</text>
+    <path d="M558 341h142M558 357h120M558 373h98" stroke="#DCE0DE" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+    <rect x="778" y="320" width="120" height="50" rx="8" fill="#7E9A98" opacity=".45"/>
+    <path d="M794 354l18-14 17 7 20-18 21 9 14-10" fill="none" stroke="#EAE6DF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="1045" y="160" width="270" height="252" rx="18" fill="#F7F6F3" stroke="#D5D2CB" stroke-width="2"/>
+    <path d="M1045 204h270" stroke="#D5D2CB" stroke-width="2"/>
+    <rect x="1045" y="160" width="270" height="44" rx="18" fill="#2B4647"/>
+    <path d="M1045 186v18h270v-18" fill="#2B4647"/>
+    <text x="1180" y="188" text-anchor="middle" fill="#F7F6F3" font-size="16" font-weight="800">STUDY PLAN</text>
+    <g font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      <g fill="#5C6364">
+        <text x="1074" y="229">M</text><text x="1114" y="229">T</text><text x="1154" y="229">W</text>
+        <text x="1194" y="229">T</text><text x="1234" y="229">F</text><text x="1274" y="229">S</text>
+      </g>
+      <g fill="#2B4647">
+        <text x="1074" y="263">01</text><text x="1114" y="263">02</text><text x="1154" y="263">03</text><text x="1194" y="263">04</text><text x="1234" y="263">05</text><text x="1274" y="263">06</text>
+        <text x="1074" y="299">07</text><text x="1114" y="299">08</text><text x="1154" y="299">09</text><text x="1194" y="299">10</text><text x="1234" y="299">11</text><text x="1274" y="299">12</text>
+        <text x="1074" y="335">13</text><text x="1114" y="335">14</text><text x="1154" y="335">15</text><text x="1194" y="335">16</text><text x="1234" y="335">17</text><text x="1274" y="335">18</text>
+      </g>
+    </g>
+    <rect x="1098" y="244" width="32" height="27" rx="9" fill="#DCE0DE"/>
+    <rect x="1178" y="280" width="32" height="27" rx="9" fill="#7E9A98"/>
+    <rect x="1258" y="316" width="32" height="27" rx="9" fill="#DCE0DE"/>
+    <path d="M1070 372h220" stroke="#D5D2CB" stroke-width="1.5"/>
+    <text x="1180" y="393" text-anchor="middle" fill="#7E9A98" font-size="11" font-weight="800">PLAN • REVIEW • REPEAT</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="315" y="362" width="128" height="92" rx="10" fill="#F7F6F3" stroke="#D5D2CB" stroke-width="2" transform="rotate(-7 379 408)"/>
+    <rect x="340" y="350" width="128" height="92" rx="10" fill="#DCE0DE" stroke="#D5D2CB" stroke-width="2" transform="rotate(5 404 396)"/>
+    <path d="M360 379h82M356 394h65M353 410h74" stroke="#7E9A98" stroke-width="4" stroke-linecap="round"/>
+    <path d="M371 365h47" stroke="#2B4647" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <path d="M382 67l-58 40-9-12 59-40z" fill="#2B4647"/>
+    <circle cx="319" cy="101" r="11" fill="#7E9A98"/>
+    <path d="M316 101l-67 7-1 14 69-7z" fill="#2B4647"/>
+    <path d="M250 104l-66 6 13 36 59-20z" fill="#DCE0DE" stroke="#7E9A98" stroke-width="3"/>
+    <path d="M239 117l-41 4 8 19 39-13z" fill="#F4D6A0" opacity=".72"/>
+    <circle cx="382" cy="67" r="10" fill="#7E9A98"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <path d="M1323 405h60l-7 39h-46z" fill="#F7F6F3" stroke="#7E9A98" stroke-width="2"/>
+    <path d="M1327 417h52l-4 22h-44z" fill="#7E9A98"/>
+    <path d="M1382 413c22-2 22 22 0 21" fill="none" stroke="#2B4647" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1328 374h52l-17 32h-18z" fill="#DCE0DE" stroke="#2B4647" stroke-width="2"/>
+    <path d="M1325 373h58" stroke="#2B4647" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1338 379l11 25m13-25-10 25m24-25-15 25" stroke="#7E9A98" stroke-width="1.5" opacity=".82"/>
+    <text x="1354" y="397" text-anchor="middle" fill="#2B4647" font-family="system-ui, sans-serif" font-size="7" font-weight="800">V60</text>
+    <path d="M1335 364c-9-12 9-15 0-27m20 27c-9-12 9-15 0-27m19 27c-9-12 9-15 0-27" fill="none" stroke="#7E9A98" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+    <path d="M1318 446h72" stroke="#2B4647" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <path d="M525 488h406M1025 488h136" stroke="#7E9A98" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+  <text x="720" y="558" text-anchor="middle" fill="#2B4647" font-family="system-ui, sans-serif" font-size="15" font-weight="750">تركيز هادئ • خطة واضحة • تقدّم ملموس</text>
+</svg>

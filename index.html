@@ -457,6 +457,7 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .domain-block-card {
@@ -466,6 +467,33 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 22px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .detail-list-item {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.42s ease, transform 0.42s ease;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card:hover, .domain-block-card:hover, .detail-list-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px -14px rgba(36, 41, 42, 0.2);
+      }
+
+      button:hover:not(:disabled):not(:active) {
+        transform: translateY(-1px);
+      }
     }
 
     .domain-block-header {
@@ -647,7 +675,7 @@
     .progress-fill {
       height: 100%;
       background: var(--primary);
-      transition: width 0.3s ease;
+      transition: width 0.62s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .scenario-meta {
@@ -1103,6 +1131,15 @@
       border-radius: 18px;
     }
 
+    .calendar-day-detail--entering {
+      animation: calendar-day-enter 0.28s ease both;
+    }
+
+    @keyframes calendar-day-enter {
+      from { opacity: 0.55; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .calendar-day-heading {
       display: flex;
       justify-content: space-between;
@@ -1199,6 +1236,20 @@
     @media (max-width: 390px) {
       .calendar-date-fields { grid-template-columns: minmax(0, 1fr); }
       .calendar-presets button { padding: 6px 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
     }
 </style>
 </head>
@@ -3307,7 +3358,57 @@
       showToast(languageMode === 'en' ? 'Invite copied!' : 'تم نسخ رسالة الدعوة!');
     }
 
-    function renderView() {
+    let dashboardCountersAnimated = false;
+    let revealObserver = null;
+
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function animateCounters(container) {
+      const counters = container.querySelectorAll('[data-count-to]');
+      counters.forEach(counter => {
+        const target = Number(counter.dataset.countTo);
+        const suffix = counter.dataset.countSuffix || '';
+        if (!Number.isFinite(target) || prefersReducedMotion()) {
+          counter.textContent = `${counter.dataset.countTo}${suffix}`;
+          return;
+        }
+
+        const duration = 680;
+        let startTime = null;
+        const tick = timestamp => {
+          if (startTime === null) startTime = timestamp;
+          const progress = Math.min(1, (timestamp - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+    }
+
+    function revealContent(container) {
+      if (revealObserver) revealObserver.disconnect();
+      const revealItems = container.querySelectorAll('.card, .domain-block-card, .detail-list-item');
+      if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+        return;
+      }
+
+      revealItems.forEach(item => item.classList.add('reveal-on-scroll'));
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
+    function renderView(skipReveal = false) {
       const container = document.getElementById('view-container');
       if (activeTab === 'dashboard') container.innerHTML = renderDashboard();
       else if (activeTab === 'weakness') container.innerHTML = renderWeaknessDiagnostics();
@@ -3321,6 +3422,18 @@
       else if (activeTab === 'glossary') container.innerHTML = renderGlossary();
       else if (activeTab === 'finalreview') container.innerHTML = renderFinalReview();
       else if (activeTab === 'progress') container.innerHTML = renderProgress();
+
+      if (skipReveal) {
+        if (revealObserver) revealObserver.disconnect();
+      } else {
+        revealContent(container);
+      }
+      if (activeTab === 'dashboard' && !dashboardCountersAnimated) {
+        animateCounters(container);
+        dashboardCountersAnimated = true;
+      } else if (activeTab === 'exams' && examState.status === 'report') {
+        animateCounters(container);
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -3623,8 +3736,13 @@
     // VIEW 1: DASHBOARD + FULL STUDY CALENDAR + WEAKNESS PREVIEW
     // -------------------------------------------------------------------------
     function selectStudyCalendarDay(idx) {
+      if (idx === selectedDayIdx) return;
       selectedDayIdx = idx;
       renderView();
+      const dayDetail = document.querySelector('.calendar-day-detail');
+      if (dayDetail && !prefersReducedMotion()) {
+        dayDetail.classList.add('calendar-day-detail--entering');
+      }
       const activeTab = document.querySelector('.calendar-day-tab.active');
       if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
@@ -3676,19 +3794,19 @@
         <div class="grid-4">
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiOverall}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);">${s.overall}%</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);"><span data-count-to="${s.overall}" data-count-suffix="%">${s.overall}%</span></div>
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiAcc}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);">${s.accuracy}%</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);"><span data-count-to="${s.accuracy}" data-count-suffix="%">${s.accuracy}%</span></div>
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiExam}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--calm-blue);">${s.avgExam}%</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--calm-blue);"><span data-count-to="${s.avgExam}" data-count-suffix="%">${s.avgExam}%</span></div>
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiMistakes}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--danger);">${diag.missedQuestions.length}</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--danger);"><span data-count-to="${diag.missedQuestions.length}">${diag.missedQuestions.length}</span></div>
           </div>
         </div>
 
@@ -4393,7 +4511,7 @@
       return `
         <div style="max-width: 920px; margin: 0 auto;">
           <div class="card" style="text-align: center;">
-            <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
+            <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);"><span data-count-to="${examState.report.score}" data-count-suffix="%">${examState.report.score}%</span></div>
             <p style="font-size: 0.9rem; color: var(--muted); margin: 8px 0 14px;">
               ${languageMode === 'en'
                 ? `Correct: ${examState.report.correct} / ${examState.report.total} • Incorrect: ${mistakes.length}`
@@ -4466,7 +4584,7 @@
       if (examState.timer) clearInterval(examState.timer);
       examState.timer = setInterval(() => {
         if (examState.secLeft <= 1) finishExam();
-        else { examState.secLeft--; if (activeTab === 'exams') renderView(); }
+        else { examState.secLeft--; if (activeTab === 'exams') renderView(true); }
       }, 1000);
       renderView();
     }
