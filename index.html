@@ -7,61 +7,56 @@
   <title>منصة التحضير لشارة مهندس الذكاء الاصطناعي — نورة عايض الشهراني</title>
   <style>
     /* =====================================================================
-       SOFT OFF-WHITE & BABY BLUE / CALM SKY-BLUE PALETTE
+       Calm stone and deep-sea palette
        ===================================================================== */
     :root {
-      --bg: #f8fafc;
-      --surface: #fcfdfe;
-      --surface-2: #edf4fa;
-      --border: #cfe0ee;
-      --text: #182736;
-      --muted: #51687d;
-
-      /* Core Brand & Accent Colors: Calm Baby Blue & Soft Sky Blue */
-      --primary: #2f6690;
-      --primary-hover: #234f71;
-      --primary-soft: rgba(47, 102, 144, 0.11);
-
-      --baby-blue: #8ecae6;
-      --baby-blue-bright: #dceef8;
-      --sky-mid: #b8d8eb;
-      --sky-soft: rgba(184, 216, 235, 0.36);
-
-      --calm-blue: #4a7c9b;
-      --calm-blue-soft: rgba(74, 124, 155, 0.14);
+      color-scheme: light;
+      --bg: #EAE6DF;
+      --surface: #F7F6F3;
+      --surface-2: #F4F2EE;
+      --border: #D5D2CB;
+      --text: #24292A;
+      --muted: #5C6364;
+      --primary: #2B4647;
+      --primary-hover: #203839;
+      --primary-soft: rgba(43, 70, 71, 0.12);
+      --baby-blue: #7E9A98;
+      --baby-blue-bright: #DCE0DE;
+      --sky-mid: #DCE0DE;
+      --sky-soft: rgba(244, 242, 238, 0.88);
+      --calm-blue: #456568;
+      --calm-blue-soft: rgba(69, 101, 104, 0.13);
 
       --danger: #943b3b;
       --danger-soft: rgba(148, 59, 59, 0.11);
-      --success: #28666e;
-      --success-soft: rgba(142, 202, 230, 0.28);
-      --shadow: 0 10px 26px -10px rgba(35, 79, 113, 0.11);
+      --success: #35645D;
+      --success-soft: rgba(126, 154, 152, 0.22);
+      --shadow: 0 10px 26px -12px rgba(36, 41, 42, 0.13);
     }
 
     html.dark {
-      --bg: #12181f;
-      --surface: #19222c;
-      --surface-2: #222e3b;
-      --border: #324457;
-      --text: #e6eef5;
-      --muted: #9eb3c7;
-
-      --primary: #9ad1ec;
-      --primary-hover: #7ec2e4;
-      --primary-soft: rgba(154, 209, 236, 0.15);
-
-      --baby-blue: #8ecae6;
-      --baby-blue-bright: #b8d8eb;
-      --sky-mid: #6fa8c7;
-      --sky-soft: rgba(142, 202, 230, 0.15);
-
-      --calm-blue: #78b1d1;
-      --calm-blue-soft: rgba(120, 177, 209, 0.15);
+      color-scheme: dark;
+      --bg: #132325;
+      --surface: #1D2A2C;
+      --surface-2: #1E2426;
+      --border: #314042;
+      --text: #EAE6DF;
+      --muted: #A8B0AF;
+      --primary: #4D6D6E;
+      --primary-hover: #607E7F;
+      --primary-soft: rgba(126, 154, 152, 0.17);
+      --baby-blue: #7E9A98;
+      --baby-blue-bright: #314042;
+      --sky-mid: #4D6D6E;
+      --sky-soft: rgba(126, 154, 152, 0.13);
+      --calm-blue: #4D6D6E;
+      --calm-blue-soft: rgba(126, 154, 152, 0.15);
 
       --danger: #e28a8a;
       --danger-soft: rgba(226, 138, 138, 0.15);
-      --success: #9ad1ec;
-      --success-soft: rgba(142, 202, 230, 0.18);
-      --shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.52);
+      --success: #A8C3B9;
+      --success-soft: rgba(126, 154, 152, 0.2);
+      --shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.38);
     }
 
     *, *::before, *::after {
@@ -144,7 +139,7 @@
 
     .kw-mark {
       background: var(--baby-blue-bright);
-      color: #182736;
+      color: var(--text);
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 800;
@@ -163,14 +158,14 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.8rem;
-      box-shadow: 0 4px 12px rgba(35, 79, 113, 0.07);
+      box-shadow: 0 4px 12px rgba(36, 41, 42, 0.07);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .linkedin-btn:hover {
       transform: translateY(-1px);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(35, 79, 113, 0.14);
+      box-shadow: 0 8px 18px rgba(36, 41, 42, 0.14);
     }
 
     .linkedin-mark {
@@ -181,7 +176,7 @@
       height: 24px;
       border-radius: 7px;
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.85rem;
       font-weight: 900;
@@ -190,7 +185,7 @@
       flex-shrink: 0;
     }
     html.dark .linkedin-mark {
-      color: #12181f;
+      color: #F7F6F3;
     }
 
     .site-footer {
@@ -229,11 +224,11 @@
     .switch-pill:hover { color: var(--text); }
     .switch-pill.active {
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
     }
     html.dark .switch-pill.active {
       background: var(--primary);
-      color: #12181f;
+      color: #F7F6F3;
     }
 
     #auth-screen {
@@ -283,16 +278,16 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       font-weight: 900;
       padding: 10px 18px;
       font-size: 0.88rem;
     }
     html.dark .btn-primary {
       background: var(--primary);
-      color: #12181f;
+      color: #F7F6F3;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fcfdfe; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #F7F6F3; }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -305,14 +300,14 @@
 
     .btn-accent {
       background: var(--calm-blue);
-      color: #fcfdfe;
+      color: #F7F6F3;
       font-weight: 800;
       padding: 8px 14px;
       font-size: 0.82rem;
     }
     html.dark .btn-accent {
       background: var(--baby-blue);
-      color: #12181f;
+      color: #F7F6F3;
     }
 
     #app-screen {
@@ -335,7 +330,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(35, 79, 113, 0.07);
+      box-shadow: 0 2px 10px rgba(36, 41, 42, 0.08);
     }
 
     .brand-box {
@@ -365,7 +360,7 @@
       height: 42px;
       border-radius: 14px;
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -373,7 +368,7 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-    html.dark .brand-logo { color: #12181f; }
+    html.dark .brand-logo { color: #F7F6F3; }
 
     .topbar-actions {
       display: flex;
@@ -438,12 +433,12 @@
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
     .nav-btn.active {
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       font-weight: 900;
     }
     html.dark .nav-btn.active {
       background: var(--primary);
-      color: #12181f;
+      color: #F7F6F3;
     }
 
     .main-content {
@@ -611,10 +606,10 @@
 
     .cal-cell.active {
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       border-color: var(--primary);
     }
-    html.dark .cal-cell.active { color: #12181f; }
+    html.dark .cal-cell.active { color: #F7F6F3; }
 
     .hero-banner {
       background: linear-gradient(125deg, var(--sky-soft) 0%, var(--surface) 52%, var(--calm-blue-soft) 100%);
@@ -822,7 +817,7 @@
       inset-inline-start: 18px;
       z-index: 60;
       background: var(--primary);
-      color: #fcfdfe;
+      color: #F7F6F3;
       padding: 11px 18px;
       border-radius: 14px;
       font-weight: 800;
@@ -830,7 +825,7 @@
       box-shadow: var(--shadow);
       max-width: calc(100vw - 36px);
     }
-    html.dark .toast { color: #12181f; }
+    html.dark .toast { color: #F7F6F3; }
 
     .modal-backdrop {
       position: fixed;
@@ -898,31 +893,7 @@
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
-    /* ===== Palette v2: sky & blue, soft and calm ===== */
-    :root {
-      --bg: #f1f8fe; --surface: #ffffff; --surface-2: #e7f2fb; --border: #c4dbee;
-      --text: #16324b; --muted: #526f8a;
-      --primary: #2b7bb9; --primary-hover: #1f659d; --primary-soft: rgba(43, 123, 185, 0.12);
-      --baby-blue: #7fc4ee; --baby-blue-bright: #d4ebfa; --sky-mid: #a6d3ef; --sky-soft: rgba(127, 196, 238, 0.26);
-      --calm-blue: #4f9fd4; --calm-blue-soft: rgba(79, 159, 212, 0.13);
-      --success: #1f7f8e; --success-soft: rgba(127, 196, 238, 0.28);
-      --shadow: 0 10px 26px -12px rgba(31, 101, 157, 0.18);
-    }
-    html.dark {
-      --bg: #0e1a26; --surface: #152636; --surface-2: #1c3247; --border: #2c4a64;
-      --text: #e7f2fb; --muted: #9bb8d0;
-      --primary: #7fc4ee; --primary-hover: #a6d3ef; --primary-soft: rgba(127, 196, 238, 0.16);
-      --baby-blue: #7fc4ee; --baby-blue-bright: #a6d3ef; --sky-mid: #5f9cc4; --sky-soft: rgba(127, 196, 238, 0.14);
-      --calm-blue: #6fb2e0; --calm-blue-soft: rgba(111, 178, 224, 0.15);
-      --success: #7fc4ee; --success-soft: rgba(127, 196, 238, 0.18);
-      --shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
-    }
-    body { background: radial-gradient(circle at 12% 6%, var(--sky-soft), transparent 38%), radial-gradient(circle at 90% 10%, var(--calm-blue-soft), transparent 40%), var(--bg); }
-  
     @media (max-width: 960px) {
-      body {
-        padding-top: calc(80px + env(safe-area-inset-top, 0px)) !important;
-      }
       .topbar {
         padding: 6px 10px;
         gap: 6px;
@@ -939,11 +910,6 @@
       .timer-digits {
         padding: 2px 8px !important;
         font-size: 0.85rem !important;
-      }
-    }
-    @media (max-width: 680px) {
-      body {
-        padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
       }
     }
 
@@ -974,6 +940,265 @@
       .timer-readout {
         font-size: 0.72rem;
       }
+    }
+
+    /* Calm stone and deep-sea theme */
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-padding-top: calc(var(--topbar-height, 76px) + 16px);
+    }
+
+    body { max-width: 100%; overflow-x: visible; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(132deg, #EAE6DF 0%, #DCE0DE 56%, #F4F2EE 100%) fixed;
+      color: var(--text);
+      padding-top: 0;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.app-active { padding-top: calc(var(--topbar-height, 76px) + 16px); }
+
+    html.dark body {
+      background: linear-gradient(132deg, #132325 0%, #1E2426 100%) fixed;
+    }
+
+    #auth-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: calc(20px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #app-screen {
+      min-height: calc(100vh - var(--topbar-height, 76px));
+      min-height: calc(100dvh - var(--topbar-height, 76px));
+    }
+
+    .topbar {
+      top: 0;
+      padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px;
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(36, 41, 42, 0.08);
+    }
+
+    .main-content { scroll-margin-top: calc(var(--topbar-height, 76px) + 16px); }
+    .main-content .card, .main-content .hero-banner { scroll-margin-top: calc(var(--topbar-height, 76px) + 16px); }
+    .sidebar { scroll-margin-top: calc(var(--topbar-height, 76px) + 16px); }
+
+    .btn-primary, .btn-primary:hover:not(:disabled),
+    .nav-btn.active, .cal-cell.active, .switch-pill.active {
+      background: var(--primary);
+      color: #F7F6F3;
+      border-color: var(--primary);
+    }
+
+    .btn-accent, .brand-logo, .linkedin-mark, .toast {
+      background: var(--calm-blue);
+      color: #F7F6F3;
+    }
+
+    html.dark .btn-primary,
+    html.dark .btn-primary:hover:not(:disabled),
+    html.dark .nav-btn.active,
+    html.dark .cal-cell.active,
+    html.dark .switch-pill.active,
+    html.dark .btn-accent,
+    html.dark .brand-logo,
+    html.dark .linkedin-mark,
+    html.dark .toast {
+      color: #F7F6F3;
+    }
+
+    html.dark .btn-accent { background: var(--primary); }
+
+    .calendar-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr) minmax(120px, 0.42fr);
+      align-items: end;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .calendar-field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .calendar-presets, .calendar-domain-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .calendar-presets button, .calendar-domain-links button {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .calendar-date-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calendar-date-field { min-width: 0; }
+    .calendar-date-field input, .calendar-custom-days input { min-width: 0; }
+    .calendar-day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding: 2px 2px 12px;
+      margin-bottom: 6px;
+    }
+
+    .calendar-day-tab {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 116px;
+      padding: 8px 12px;
+      text-align: start;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .calendar-day-tab.active {
+      background: var(--primary);
+      color: #F7F6F3;
+      border-color: var(--primary);
+    }
+
+    .calendar-day-tab.today:not(.active) {
+      border: 2px solid var(--calm-blue);
+    }
+
+    .calendar-day-label { font-size: 0.76rem; font-weight: 900; }
+    .calendar-day-date { font-size: 0.72rem; color: var(--muted); }
+    .calendar-day-tab.active .calendar-day-date { color: #F7F6F3; }
+
+    .calendar-day-detail {
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .calendar-day-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .calendar-lesson-details {
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .calendar-lesson-details summary {
+      padding: 9px 12px;
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calendar-lesson-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+      padding: 0 12px 12px;
+      font-size: 0.82rem;
+    }
+
+    .calendar-lesson-list ul { padding-inline-start: 20px; }
+    .calendar-lesson-list li { margin-top: 4px; }
+
+    @media (max-width: 960px) {
+      .calendar-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calendar-duration-control { grid-column: 1 / -1; }
+      .sidebar {
+        top: var(--topbar-height, 96px);
+        bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        padding-inline: 10px;
+      }
+      .brand-box { flex: 0 0 auto; width: 100%; gap: 7px; }
+      .brand-logo { width: 34px; height: 34px; border-radius: 11px; }
+      .brand-text { flex: 1; }
+      .brand-text #app-brand-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.76rem !important; }
+      .brand-text #app-brand-sub { display: none; }
+      .mobile-menu-btn { padding: 4px 7px !important; font-size: 0.68rem !important; }
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .timer-readout {
+        flex: 1 0 100%;
+        gap: 5px !important;
+        margin: 0 !important;
+        padding: 3px 6px;
+        font-size: 0.7rem !important;
+        white-space: nowrap;
+        flex-wrap: nowrap !important;
+      }
+      #dock-timer-label { display: none; }
+      .timer-digits { padding: 2px 6px !important; font-size: 0.76rem !important; }
+      #dock-days-badge { display: none; }
+      #dock-toggle-btn, #dock-reset-btn { padding: 4px 7px !important; font-size: 0.68rem !important; }
+      .topbar .switcher-group { display: inline-flex; padding: 2px; gap: 1px; }
+      .topbar .switch-pill { padding: 3px 5px; font-size: 0.62rem; }
+      .topbar .switcher-group[aria-label="Language switcher"] #lang-label-prefix { display: none; }
+      .topbar #btn-logout { padding: 4px 8px !important; font-size: 0.68rem !important; }
+      .main-content { padding: 10px; }
+      .hero-banner { padding: 18px; }
+      .card { padding: 16px; border-radius: 18px; }
+      .calendar-controls { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 11px; }
+      .calendar-duration-control { grid-column: auto; }
+      .calendar-presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; }
+      .calendar-date-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calendar-date-field input { padding: 9px 5px; font-size: 0.78rem; }
+      .calendar-day-detail { padding: 12px; }
+      .calendar-day-heading strong { width: 100%; }
+      .calendar-domain-links button { flex: 1 1 auto; }
+      .option-btn { padding: 10px; gap: 8px; }
+    }
+
+    @media (max-width: 390px) {
+      .calendar-date-fields { grid-template-columns: minmax(0, 1fr); }
+      .calendar-presets button { padding: 6px 8px; }
     }
 </style>
 </head>
@@ -1131,7 +1356,7 @@
       </div>
       <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fcfdfe; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
+        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #F7F6F3; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
         <button type="button" id="btn-copy-invite" class="btn-accent" onclick="copyShareInvite()"></button>
       </div>
       <div id="share-preview-text" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.78rem; white-space: pre-line;"></div>
@@ -2316,7 +2541,7 @@
       const safeDays = Math.max(1, Math.min(60, parseInt(numDays, 10) || 7));
       const sp = String(studyStartDate).split('-').map(Number);
       let startDate = new Date(sp[0], (sp[1] || 1) - 1, sp[2] || 1);
-      if (isNaN(startDate.getTime())) startDate = new Date(2026, 10, 28);
+      if (isNaN(startDate.getTime())) startDate = new Date();
       const plan = [];
 
       for (let i = 0; i < safeDays; i++) {
@@ -2332,27 +2557,41 @@
         const fullDateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]} ${dt.getFullYear()}`;
         const fullDateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}, ${dt.getFullYear()}`;
 
-        const dom = i % 3 === 0 ? DOMAINS[3] : DOMAINS[i % DOMAINS.length];
+        const firstDomain = safeDays <= DOMAINS.length
+          ? Math.floor(i * DOMAINS.length / safeDays)
+          : i % DOMAINS.length;
+        const nextDomain = safeDays <= DOMAINS.length
+          ? Math.floor((i + 1) * DOMAINS.length / safeDays)
+          : firstDomain + 1;
+        const dayDomains = safeDays <= DOMAINS.length
+          ? DOMAINS.slice(firstDomain, Math.max(firstDomain + 1, nextDomain))
+          : [DOMAINS[firstDomain]];
+        const dayDomain = dayDomains[0];
+        const isReviewDay = safeDays > DOMAINS.length && i >= DOMAINS.length;
+        const domainsTitleAr = dayDomains.map(domain => `${domain.code} — ${domain.titleAr}`).join(' + ');
+        const domainsTitleEn = dayDomains.map(domain => `${domain.code} — ${domain.titleEn}`).join(' + ');
 
         plan.push({
           dayIndex: i,
           weekdayIndex: wIdx,
+          dateStr: fmtDate(dt),
           shortDateAr,
           shortDateEn,
           fullDateAr,
           fullDateEn,
-          titleAr: `اليوم ${i + 1} (${fullDateAr}): ${dom.code} — ${dom.titleAr} (${dom.weight})`,
-          titleEn: `Day ${i + 1} (${fullDateEn}): ${dom.code} — ${dom.titleEn} (${dom.weight})`,
-          dom: dom.id,
-          weight: dom.weight,
+          titleAr: `اليوم ${i + 1} (${fullDateAr}): ${domainsTitleAr}${isReviewDay ? ' — مراجعة' : ''}`,
+          titleEn: `Day ${i + 1} (${fullDateEn}): ${domainsTitleEn}${isReviewDay ? ' — Review' : ''}`,
+          dom: dayDomain.id,
+          domains: dayDomains,
+          weight: dayDomains.map(domain => domain.weight).join(' + '),
           tasksAr: [
-            `دراسة دروس ${dom.code}: ${dom.lessons[0].titleAr}`,
-            `محور التركيز: ${dom.focusAr}`,
+            `${isReviewDay ? 'مراجعة' : 'دراسة جميع'} دروس ${dayDomains.map(domain => domain.code).join('، ')}`,
+            `محاور التركيز: ${dayDomains.map(domain => `${domain.code}: ${domain.focusAr}`).join('، ')}`,
             'تطبيق خطوات الحل الست ومراجعة قائمة نقاط الضعف'
           ],
           tasksEn: [
-            `Study ${dom.code}: ${dom.lessons[0].titleEn}`,
-            `Focus: ${dom.focusEn}`,
+            `${isReviewDay ? 'Review all lessons in' : 'Study all lessons in'} ${dayDomains.map(domain => domain.code).join(', ')}`,
+            `Focus: ${dayDomains.map(domain => `${domain.code}: ${domain.focusEn}`).join('; ')}`,
             'Apply the 6-step method and review your weak-spot list'
           ]
         });
@@ -2523,7 +2762,7 @@
     let scenarioIdx = 0;
     let scenarioFilter = 'ALL';
     let keywordMode = true;
-    let languageMode = Storage.get('aiea_lang_mode', 'mix');
+    let languageMode = Storage.get('aiea_lang_mode', 'ar');
     let themeMode = Storage.get('aiea_theme_mode', 'auto');
     let timerInterval = null;
     let timerRunning = false;
@@ -2659,7 +2898,9 @@
       if (!val) return;
       const a = String(studyStartDate).split('-').map(Number);
       const b = String(val).split('-').map(Number);
-      const diff = Math.round((new Date(b[0], b[1] - 1, b[2]) - new Date(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+      const start = new Date(a[0], a[1] - 1, a[2]);
+      const end = new Date(b[0], b[1] - 1, b[2]);
+      const diff = Math.round((end - start) / 86400000) + 1;
       if (diff < 1) {
         renderView();
         showToast(languageMode === 'en' ? 'End date must be on or after the start date.' : 'يجب أن يكون يوم النهاية بعد يوم البداية أو نفسه.');
@@ -2807,10 +3048,12 @@
       Storage.set('aiea_active_user', userObj);
       userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
       closeMobileSidebar();
+      document.body.classList.add('app-active');
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
       applyPageDirectionAndChrome();
       renderView();
+      adjustTopbarPadding();
       showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بك ' + userObj.displayName + '!'));
     }
 
@@ -2821,6 +3064,8 @@
       const prev = currentUser ? currentUser.displayName : '';
       currentUser = null;
       Storage.remove('aiea_active_user');
+      document.body.classList.remove('app-active');
+      document.body.style.removeProperty('padding-top');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('auth-name-input').value = prev;
@@ -3377,6 +3622,13 @@
     // -------------------------------------------------------------------------
     // VIEW 1: DASHBOARD + FULL STUDY CALENDAR + WEAKNESS PREVIEW
     // -------------------------------------------------------------------------
+    function selectStudyCalendarDay(idx) {
+      selectedDayIdx = idx;
+      renderView();
+      const activeTab = document.querySelector('.calendar-day-tab.active');
+      if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
     function renderDashboard() {
       const s = computeStats();
       const t = T();
@@ -3386,30 +3638,20 @@
       const day = plan[selectedDayIdx] || plan[0];
       const dayTitle = languageMode === 'en' ? day.titleEn : day.titleAr;
       const dayTasks = languageMode === 'en' ? day.tasksEn : day.tasksAr;
-      const presets = [5, 7, 10, 14, 21, 30];
-      const weekdays = languageMode === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS;
-
-      const leadingEmpty = plan[0].weekdayIndex;
-      const cellsHtml = [];
-      for (let e = 0; e < leadingEmpty; e++) {
-        cellsHtml.push(`<div class="cal-cell empty"></div>`);
-      }
-
-      plan.forEach((item, idx) => {
+      const presets = [4, 7, 14, 21];
+      const dayTabsHtml = plan.map((item, idx) => {
         const active = selectedDayIdx === idx;
+        const isToday = item.dateStr === todayStr();
         const sDate = languageMode === 'en' ? item.shortDateEn : item.shortDateAr;
-        const wName = languageMode === 'en' ? EN_WEEKDAYS[item.weekdayIndex] : AR_WEEKDAYS[item.weekdayIndex];
-        cellsHtml.push(`
-          <button type="button" class="cal-cell ${active ? 'active' : ''}" onclick="selectedDayIdx=${idx}; renderView();">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 900; opacity: 0.9;">
-              <span>${languageMode === 'en' ? `D${idx + 1}` : `ي${idx + 1}`}</span>
-              <span>${wName}</span>
-            </div>
-            <div style="font-weight: 900; font-size: 0.86rem;">${escapeHtml(sDate)}</div>
-            <div style="font-size: 0.72rem; opacity: 0.9;">${item.dom.toUpperCase()} (${item.weight})</div>
+        const dayLabel = languageMode === 'en' ? `Day ${idx + 1}` : `اليوم ${idx + 1}`;
+        const todayLabel = languageMode === 'en' ? 'Today' : 'اليوم الحالي';
+        return `
+          <button type="button" role="tab" aria-selected="${active}" class="calendar-day-tab ${active ? 'active' : ''} ${isToday ? 'today' : ''}" onclick="selectStudyCalendarDay(${idx})">
+            <span class="calendar-day-label">${dayLabel}${isToday ? ` · ${todayLabel}` : ''}</span>
+            <span class="calendar-day-date">${escapeHtml(sDate)}</span>
           </button>
-        `);
-      });
+        `;
+      }).join('');
 
       const topWeakTitle = languageMode === 'en' ? topWeak.domain.titleEn : topWeak.domain.titleAr;
       const topWeakReason = languageMode === 'en' ? topWeak.reasonEn : topWeak.reasonAr;
@@ -3471,45 +3713,60 @@
             <span class="badge">${languageMode === 'en' ? `${studyDurationDays} Days Calendar` : `تقويم ${studyDurationDays} يوماً`}</span>
           </div>
 
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
-            <div>
-              <div style="font-size: 0.84rem; font-weight: 800; margin-bottom: 8px;">${t.durationLabel}</div>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <div class="calendar-controls">
+            <div class="calendar-duration-control">
+              <div class="calendar-field-label">${t.durationLabel}</div>
+              <div class="calendar-presets">
                 ${presets.map(p => `
-                  <button type="button" class="${studyDurationDays === p ? 'btn-primary' : 'btn-secondary'}" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setStudyDurationDays(${p})">
-                    ${languageMode === 'en' ? `${p}d` : `${p} أيام`}
+                  <button type="button" class="${studyDurationDays === p ? 'btn-primary' : 'btn-secondary'}" onclick="setStudyDurationDays(${p})">
+                    ${languageMode === 'en' ? `${p} days` : `${p} ${p >= 14 ? 'يوماً' : 'أيام'}`}
                   </button>
                 `).join('')}
-                <button type="button" class="btn-accent" style="padding: 6px 12px; font-size: 0.8rem;" onclick="addStudyDays(3)">${t.addDaysBtn}</button>
               </div>
             </div>
-
-            <div style="min-width: 170px;">
-              <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${t.customDaysLabel}</label>
-              <input type="number" min="1" max="60" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
-            </div>
-            <div style="min-width: 200px;">
-              <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${languageMode === 'en' ? 'Study start date:' : 'اليوم اللي تبدئين منه:'}</label>
-              <div style="display: flex; gap: 6px;">
+            <div class="calendar-date-fields">
+              <label class="calendar-date-field">
+                <span class="calendar-field-label">${languageMode === 'en' ? 'Study start' : 'بداية الدراسة'}</span>
                 <input type="date" value="${studyStartDate}" onchange="setStudyStartDate(this.value)" />
-                <button type="button" class="btn-accent" style="white-space: nowrap; padding: 6px 12px;" onclick="setStartToday()">${languageMode === 'en' ? 'Auto (today)' : 'تلقائي (اليوم)'}</button></div><div style="margin-top: 8px;"><label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${languageMode === 'en' ? 'Study end date:' : 'اليوم اللي تنتهين فيه:'}</label><input type="date" min="${studyStartDate}" value="${endDateStr()}" onchange="setStudyEndDate(this.value)" /></div><div>
+              </label>
+              <label class="calendar-date-field">
+                <span class="calendar-field-label">${languageMode === 'en' ? 'End / exam date' : 'النهاية / الاختبار'}</span>
+                <input type="date" min="${studyStartDate}" value="${endDateStr()}" onchange="setStudyEndDate(this.value)" />
+              </label>
+            </div>
+            <label class="calendar-custom-days">
+              <span class="calendar-field-label">${t.customDaysLabel} (1–60)</span>
+              <input type="number" min="1" max="60" inputmode="numeric" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
+            </label>
+          </div>
+
+          <div class="calendar-day-tabs" role="tablist" aria-label="${languageMode === 'en' ? 'Study days' : 'أيام الدراسة'}">
+            ${dayTabsHtml}
+          </div>
+
+          <div class="calendar-day-detail" role="tabpanel">
+            <div class="calendar-day-heading">
+              <strong>${escapeHtml(dayTitle)}</strong>
+              <div class="calendar-domain-links">
+                ${day.domains.map(domain => {
+                  const firstLesson = DOMAINS.find(x => x.id === domain.id).lessons[0];
+                  return `<button type="button" class="btn-primary" onclick="openLessonDirectly('${domain.id}', '${firstLesson.id}')">${languageMode === 'en' ? `Open ${domain.code}` : `دروس ${domain.code}`}</button>`;
+                }).join('')}
               </div>
             </div>
-          </div>
 
-          <div class="calendar-weekdays">
-            ${weekdays.map(wd => `<div>${wd}</div>`).join('')}
-          </div>
+            <details class="calendar-lesson-details">
+              <summary>${languageMode === 'en' ? 'Show all lessons scheduled for this day' : 'عرض جميع الدروس المجدولة لهذا اليوم'}</summary>
+              <div class="calendar-lesson-list">
+                ${day.domains.map(domain => `
+                  <section>
+                    <strong>${escapeHtml(languageMode === 'en' ? `${domain.code} — ${domain.titleEn}` : `${domain.code} — ${domain.titleAr}`)}</strong>
+                    <ul>${domain.lessons.map(lesson => `<li>${escapeHtml(languageMode === 'en' ? lesson.titleEn : lesson.titleAr)}</li>`).join('')}</ul>
+                  </section>
+                `).join('')}
+              </div>
+            </details>
 
-          <div class="calendar-matrix">
-            ${cellsHtml.join('')}
-          </div>
-
-          <div style="background: var(--surface-2); padding: 16px; border-radius: 18px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-              <strong style="color: var(--primary);">${escapeHtml(dayTitle)}</strong>
-              <button type="button" class="btn-primary" style="font-size: 0.78rem; padding: 6px 12px;" onclick="openLessonDirectly('${day.dom}', '${DOMAINS.find(x => x.id === day.dom).lessons[0].id}')">${t.openDayLessons}</button>
-            </div>
             ${dayTasks.map((taskText, tIdx) => {
               const tid = `task-cal-${studyDurationDays}-${selectedDayIdx}-${tIdx}`;
               const done = userProgress.completedTasks.includes(tid);
@@ -4344,18 +4601,17 @@
       const app = document.getElementById('app-screen');
       if (topbar && app && !app.classList.contains('hidden')) {
         const h = topbar.getBoundingClientRect().height;
-        document.body.style.paddingTop = (h + 12) + 'px';
-        // Extra safety for main content
-        const main = document.querySelector('.main-content');
-        if (main) main.style.paddingTop = '12px';
+        document.documentElement.style.setProperty('--topbar-height', `${h}px`);
+        document.body.style.paddingTop = `${h + 16}px`;
       }
     }
     window.addEventListener('load', adjustTopbarPadding);
     window.addEventListener('resize', adjustTopbarPadding);
     window.addEventListener('orientationchange', adjustTopbarPadding);
-    setInterval(adjustTopbarPadding, 800); // keep adjusting while app is visible
-    setTimeout(adjustTopbarPadding, 200);
-    setTimeout(adjustTopbarPadding, 800);
+    if (window.ResizeObserver) {
+      const topbar = document.querySelector('.topbar');
+      if (topbar) new ResizeObserver(adjustTopbarPadding).observe(topbar);
+    }
 </script>
 </body>
 </html> 
