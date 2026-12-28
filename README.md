@@ -10,7 +10,7 @@
     <img alt="HTML" src="https://img.shields.io/badge/HTML5-EAE6DF?style=flat-square">
     <img alt="CSS" src="https://img.shields.io/badge/CSS3-DCE0DE?style=flat-square">
     <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-7E9A98?style=flat-square">
-    <img alt="Arabic and English" src="https://img.shields.io/badge/Arabic%20%2B%20English-bilingual-2B4647?style=flat-square">
+    <img alt="Arabic | English | Bilingual" src="https://img.shields.io/badge/Languages-Arabic%20%7C%20English%20%7C%20Bilingual-2B4647?style=flat-square">
   </p>
 </div>
 
