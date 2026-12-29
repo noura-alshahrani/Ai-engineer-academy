@@ -317,20 +317,19 @@
     }
 
     .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 6px 10px;
+      box-shadow: 0 2px 10px rgba(36, 41, 42, 0.08);
+    }
+
+    .topbar-row-one {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(36, 41, 42, 0.08);
+      min-width: 0;
     }
 
     .brand-box {
@@ -340,6 +339,29 @@
       min-width: 0;
       flex: 1;
     }
+    .brand-home {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+    .brand-home:hover {
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+    .brand-home:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+    .brand-home .brand-text { min-width: 0; }
     .brand-text {
       min-width: 0;
     }
@@ -373,9 +395,55 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: space-between;
+      padding-top: 6px;
+    }
+
+    .topbar-row-one .topbar-account-actions,
+    .topbar-utility-row,
+    .topbar-utility-row .switcher-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-account-actions { flex-shrink: 0; }
+    .topbar .topbar-control {
+      min-height: 34px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .topbar .topbar-icon-control {
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    .topbar #user-status-badge {
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .topbar .timer-readout {
+      min-height: 34px;
+      padding: 3px 6px;
+      gap: 5px;
+      flex-wrap: nowrap;
+      margin: 0;
+    }
+    .topbar .timer-digits {
+      padding: 3px 6px;
+      font-size: 0.76rem;
     }
     .timer-readout {
       display: flex;
@@ -997,62 +1065,11 @@
     html, body { height: 100%; }
     body { min-height: 100vh; min-height: 100dvh; padding-top: calc(100px + env(safe-area-inset-top, 0px)); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
     #auth-screen, #app-screen { min-height: calc(100vh - 94px); min-height: calc(100dvh - 94px); }
-    .topbar { top: env(safe-area-inset-top, 0px); padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
-
     .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
     @media (max-width: 960px) { .sidebar { top: calc(140px + env(safe-area-inset-top, 0px)); bottom: env(safe-area-inset-bottom, 0px); } }
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
-    @media (max-width: 960px) {
-      .topbar {
-        padding: 6px 10px;
-        gap: 6px;
-      }
-      .topbar-actions {
-        gap: 6px;
-      }
-      .brand-box {
-        gap: 6px;
-      }
-      .timer-readout {
-        font-size: 0.75rem !important;
-      }
-      .timer-digits {
-        padding: 2px 8px !important;
-        font-size: 0.85rem !important;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .topbar {
-        padding: 6px 10px;
-      }
-      .topbar #btn-kw-mode,
-      .topbar #btn-share-top,
-      .topbar #user-status-badge {
-        display: none;
-      }
-      #app-brand-title {
-        font-size: 0.82rem !important;
-      }
-      #app-brand-sub {
-        font-size: 0.65rem !important;
-      }
-    }
-    @media (max-width: 640px) {
-      .topbar .switcher-group {
-        display: none;
-      }
-      .topbar #btn-logout {
-        padding: 5px 8px !important;
-        font-size: 0.7rem !important;
-      }
-      .timer-readout {
-        font-size: 0.72rem;
-      }
-    }
-
     /* Calm stone and deep-sea theme */
     html {
       max-width: 100%;
@@ -1073,8 +1090,6 @@
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.app-active { padding-top: calc(var(--topbar-height, 76px) + 16px); }
-
     html.dark body {
       background: linear-gradient(132deg, #132325 0%, #1E2426 100%) fixed;
     }
@@ -1092,7 +1107,6 @@
     }
 
     .topbar {
-      top: 0;
       padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px;
       background: var(--surface);
       box-shadow: 0 2px 10px rgba(36, 41, 42, 0.08);
@@ -1267,41 +1281,6 @@
     }
 
     @media (max-width: 680px) {
-      .topbar {
-        align-items: stretch;
-        flex-direction: column;
-        gap: 4px;
-        padding-inline: 10px;
-      }
-      .brand-box { flex: 0 0 auto; width: 100%; gap: 7px; }
-      .brand-logo { width: 34px; height: 34px; border-radius: 11px; }
-      .brand-text { flex: 1; }
-      .brand-text #app-brand-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.76rem !important; }
-      .brand-text #app-brand-sub { display: none; }
-      .mobile-menu-btn { padding: 4px 7px !important; font-size: 0.68rem !important; }
-      .topbar-actions {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 5px;
-        flex-wrap: wrap;
-      }
-      .timer-readout {
-        flex: 1 0 100%;
-        gap: 5px !important;
-        margin: 0 !important;
-        padding: 3px 6px;
-        font-size: 0.7rem !important;
-        white-space: nowrap;
-        flex-wrap: nowrap !important;
-      }
-      #dock-timer-label { display: none; }
-      .timer-digits { padding: 2px 6px !important; font-size: 0.76rem !important; }
-      #dock-days-badge { display: none; }
-      #dock-toggle-btn, #dock-reset-btn { padding: 4px 7px !important; font-size: 0.68rem !important; }
-      .topbar .switcher-group { display: inline-flex; padding: 2px; gap: 1px; }
-      .topbar .switch-pill { padding: 3px 5px; font-size: 0.62rem; }
-      .topbar .switcher-group[aria-label="Language switcher"] #lang-label-prefix { display: none; }
-      .topbar #btn-logout { padding: 4px 8px !important; font-size: 0.68rem !important; }
       .main-content { padding: 10px; }
       .hero-banner { padding: 18px; }
       .card { padding: 16px; border-radius: 18px; }
@@ -1319,6 +1298,83 @@
     @media (max-width: 390px) {
       .calendar-date-fields { grid-template-columns: minmax(0, 1fr); }
       .calendar-presets button { padding: 6px 8px; }
+    }
+
+    .topbar {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      z-index: 5;
+      display: block;
+      padding: calc(7px + env(safe-area-inset-top, 0px)) 12px 7px;
+    }
+    .topbar-row-one { min-height: 42px; }
+    .topbar .brand-box { width: auto; flex: 1 1 auto; }
+    .topbar .brand-home { max-width: 100%; gap: 8px; }
+    .topbar .brand-logo { width: 36px; height: 36px; border-radius: 12px; }
+    .topbar .brand-text { display: block; min-width: 0; }
+    .topbar .brand-text #app-brand-title,
+    .topbar .brand-text #app-brand-sub {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .topbar .brand-text #app-brand-title { font-size: 0.88rem; }
+    .topbar .brand-text #app-brand-sub { font-size: 0.62rem; }
+    .topbar .topbar-account-actions { display: flex; align-items: center; gap: 6px; }
+    .topbar .topbar-actions {
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 7px;
+    }
+    .topbar .timer-readout { flex: 0 0 auto; }
+    .topbar #dock-timer-label { display: inline-flex; align-items: center; }
+    .topbar #dock-days-badge { display: inline-flex; align-items: center; }
+    .topbar .switcher-group { display: inline-flex; padding: 2px; gap: 2px; }
+    .topbar .switch-pill { padding: 4px 7px; font-size: 0.7rem; }
+    .topbar .switcher-group[aria-label="Language switcher"] #lang-label-prefix { display: none; }
+    .topbar #btn-kw-mode,
+    .topbar #btn-share-top,
+    .topbar #user-status-badge { display: inline-flex; }
+    .topbar .topbar-control { min-height: 34px; }
+    .topbar .topbar-icon-control { min-height: 34px; }
+    html { scroll-padding-top: 16px; }
+    #app-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .main-content,
+    .main-content .card,
+    .main-content .hero-banner,
+    .sidebar { scroll-margin-top: 16px; }
+
+    @media (max-width: 680px) {
+      .topbar { padding-inline: 8px; }
+      .topbar-row-one { gap: 5px; }
+      .topbar .brand-home { gap: 6px; }
+      .topbar .brand-logo { width: 32px; height: 32px; }
+      .topbar .brand-text #app-brand-title { font-size: 0.74rem; }
+      .topbar .brand-text #app-brand-sub { font-size: 0.52rem; }
+      .topbar .topbar-account-actions { gap: 4px; }
+      .topbar #user-status-badge { max-width: 78px; }
+      .topbar .topbar-control { padding-inline: 7px; font-size: 0.68rem; }
+      .topbar .topbar-actions { justify-content: flex-start; gap: 5px; }
+      .topbar .timer-readout { gap: 4px; padding-inline: 5px; }
+      .topbar .timer-digits { padding-inline: 4px; font-size: 0.7rem; }
+      .topbar .switch-pill { padding-inline: 5px; font-size: 0.64rem; }
+      .topbar .topbar-icon-control { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+    }
+
+    @media (max-width: 380px) {
+      .topbar .brand-text #app-brand-title { font-size: 0.68rem; }
+      .topbar .brand-text #app-brand-sub { font-size: 0.48rem; }
+      .topbar #user-status-badge { max-width: 62px; }
+      .topbar .topbar-actions { gap: 4px; }
+      .topbar .timer-readout { gap: 3px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1408,42 +1464,47 @@
   <!-- ===================================================================== -->
   <div id="app-screen" class="hidden">
     <header class="topbar">
-      <div class="brand-box">
-        <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn" onclick="toggleMobileSidebar()"></button>
-        <div class="brand-logo">AI</div>
-        <div class="brand-text">
-          <div id="app-brand-title"></div>
-          <div id="app-brand-sub"></div>
+      <div class="topbar-row-one">
+        <div class="brand-box">
+          <button type="button" id="app-home-btn" class="brand-home" onclick="goHome()" aria-label="Return to home">
+            <span class="brand-logo">AI</span>
+            <span class="brand-text">
+              <span id="app-brand-title"></span>
+              <span id="app-brand-sub"></span>
+            </span>
+          </button>
+        </div>
+        <div class="topbar-account-actions">
+          <span class="badge" id="user-status-badge"></span>
+          <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn topbar-control" onclick="toggleMobileSidebar()"></button>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <div class="timer-readout" style="display: flex; align-items: center; gap: 6px; margin-inline-end: 6px; flex-wrap: wrap;">
+      <div class="topbar-actions topbar-utility-row">
+        <div class="timer-readout">
           <span id="dock-timer-label"></span>
           <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
-          <span id="dock-days-badge" class="badge" style="font-size: 0.7rem;"></span>
-          <button type="button" id="dock-toggle-btn" class="btn-primary" style="padding: 5px 10px; font-size: 0.72rem;" onclick="toggleStudyTimer()"></button>
-          <button type="button" id="dock-reset-btn" class="btn-secondary" style="padding: 5px 9px; font-size: 0.72rem;" onclick="resetStudyTimer()"></button>
+          <button type="button" id="dock-toggle-btn" class="btn-primary topbar-icon-control" onclick="toggleStudyTimer()"></button>
+          <button type="button" id="dock-reset-btn" class="btn-secondary topbar-icon-control" onclick="resetStudyTimer()"></button>
         </div>
-
-        <span class="badge" id="user-status-badge"></span>
+        <span class="badge topbar-control" id="dock-days-badge"></span>
 
         <div class="switcher-group" aria-label="Language switcher">
           <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;"></span>
-          <button type="button" id="lang-btn-mix" class="switch-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
-          <button type="button" id="lang-btn-ar" class="switch-pill" onclick="setLanguageMode('ar')">عربي</button>
-          <button type="button" id="lang-btn-en" class="switch-pill" onclick="setLanguageMode('en')">English</button>
+          <button type="button" id="lang-btn-ar" class="switch-pill topbar-control" onclick="setLanguageMode('ar')">عربي</button>
+          <button type="button" id="lang-btn-en" class="switch-pill topbar-control" onclick="setLanguageMode('en')">EN</button>
+          <button type="button" id="lang-btn-mix" class="switch-pill topbar-control active" onclick="setLanguageMode('mix')">ثنائي</button>
         </div>
 
         <div class="switcher-group" aria-label="Theme switcher">
-          <button type="button" id="app-theme-auto" class="switch-pill active" onclick="setThemeMode('auto')"></button>
-          <button type="button" id="app-theme-light" class="switch-pill" onclick="setThemeMode('light')"></button>
-          <button type="button" id="app-theme-dark" class="switch-pill" onclick="setThemeMode('dark')"></button>
+          <button type="button" id="app-theme-auto" class="switch-pill topbar-icon-control active" onclick="setThemeMode('auto')"></button>
+          <button type="button" id="app-theme-light" class="switch-pill topbar-icon-control" onclick="setThemeMode('light')"></button>
+          <button type="button" id="app-theme-dark" class="switch-pill topbar-icon-control" onclick="setThemeMode('dark')"></button>
         </div>
 
-        <button type="button" id="btn-kw-mode" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleKeywordMode()"></button>
-        <button type="button" id="btn-share-top" class="btn-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="openShareModal()"></button>
-        <button type="button" id="btn-logout" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
+        <button type="button" id="btn-kw-mode" class="btn-primary topbar-control" onclick="toggleKeywordMode()"></button>
+        <button type="button" id="btn-share-top" class="btn-accent topbar-control" onclick="openShareModal()"></button>
+        <button type="button" id="btn-logout" class="btn-secondary topbar-control" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
       </div>
     </header>
 
@@ -3029,17 +3090,21 @@
         const aEl = document.getElementById(autoId);
         const lEl = document.getElementById(lightId);
         const dEl = document.getElementById(darkId);
+        const isAppSwitcher = autoId === 'app-theme-auto';
         if (aEl) {
-          aEl.textContent = t.themeAuto;
+          aEl.textContent = isAppSwitcher ? '🌓' : t.themeAuto;
           aEl.classList.toggle('active', themeMode === 'auto');
+          if (isAppSwitcher) aEl.setAttribute('aria-label', t.themeAuto);
         }
         if (lEl) {
-          lEl.textContent = t.themeLight;
+          lEl.textContent = isAppSwitcher ? '☀️' : t.themeLight;
           lEl.classList.toggle('active', themeMode === 'light');
+          if (isAppSwitcher) lEl.setAttribute('aria-label', t.themeLight);
         }
         if (dEl) {
-          dEl.textContent = t.themeDark;
+          dEl.textContent = isAppSwitcher ? '🌙' : t.themeDark;
           dEl.classList.toggle('active', themeMode === 'dark');
+          if (isAppSwitcher) dEl.setAttribute('aria-label', t.themeDark);
         }
       });
     }
@@ -3156,12 +3221,18 @@
     function updateBottomDock() {
       const t = T();
       const sec = userProgress ? userProgress.studySeconds : 0;
-      document.getElementById('dock-timer-label').innerHTML = `${iconSvg('clock')} ${escapeHtml(t.dockTimerLabel)}`;
+      document.getElementById('dock-timer-label').textContent = '⏱️';
       document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
       document.getElementById('dock-days-badge').textContent =
-        languageMode === 'en' ? `${studyDurationDays} Calendar Days` : `تقويم ${studyDurationDays} أيام`;
-      document.getElementById('dock-toggle-btn').innerHTML = `${iconSvg(timerRunning ? 'pause' : 'play')} ${escapeHtml(timerRunning ? t.dockPause : t.dockStart)}`;
-      document.getElementById('dock-reset-btn').innerHTML = `${iconSvg('reset')} ${escapeHtml(t.dockReset)}`;
+        languageMode === 'en' ? `${studyDurationDays}d` : `${studyDurationDays} يوم`;
+      const toggleBtn = document.getElementById('dock-toggle-btn');
+      toggleBtn.textContent = timerRunning ? '⏸️' : '▶️';
+      toggleBtn.setAttribute('aria-label', timerRunning ? t.dockPause : t.dockStart);
+      toggleBtn.title = timerRunning ? t.dockPause : t.dockStart;
+      const resetBtn = document.getElementById('dock-reset-btn');
+      resetBtn.textContent = '↺';
+      resetBtn.setAttribute('aria-label', t.dockReset);
+      resetBtn.title = t.dockReset;
     }
 
     function toggleStudyTimer() {
@@ -3210,6 +3281,9 @@
         document.getElementById(`${prefix}-ar`)?.replaceChildren(langLabels.ar);
         document.getElementById(`${prefix}-en`)?.replaceChildren(langLabels.en);
       });
+      document.getElementById('lang-btn-ar').textContent = 'عربي';
+      document.getElementById('lang-btn-en').textContent = 'EN';
+      document.getElementById('lang-btn-mix').textContent = 'ثنائي';
       document.getElementById('auth-brand-title').textContent = t.brandTitle;
       document.getElementById('auth-brand-sub').textContent = t.brandSub;
       document.getElementById('auth-badge').innerHTML = `${iconSvg('user')} ${escapeHtml(t.authBadge)}`;
@@ -3221,12 +3295,17 @@
       document.getElementById('auth-submit-btn').innerHTML = `${escapeHtml(t.authSubmit)} ${iconSvg('arrow')}`;
       document.getElementById('auth-footer-text').textContent = t.copyright;
 
-      document.getElementById('mobile-menu-btn').innerHTML = `${iconSvg('menu')} ${escapeHtml(t.menuBtn)}`;
+      const menuLabel = languageMode === 'en' ? 'Menu' : 'القائمة';
+      document.getElementById('mobile-menu-btn').innerHTML = `${iconSvg('menu')} ${escapeHtml(menuLabel)}`;
+      document.getElementById('mobile-menu-btn').setAttribute('aria-label', menuLabel);
       document.getElementById('app-brand-title').textContent = t.brandTitle;
       document.getElementById('app-brand-sub').textContent = t.brandSub;
+      const homeLabel = languageMode === 'en' ? 'Return to home' : 'العودة إلى الرئيسية';
+      document.getElementById('app-home-btn').title = homeLabel;
+      document.getElementById('app-home-btn').setAttribute('aria-label', homeLabel);
       document.getElementById('lang-label-prefix').textContent = t.langPrefix;
-      document.getElementById('btn-share-top').innerHTML = `${iconSvg('share')} ${escapeHtml(t.shareBtn)}`;
-      document.getElementById('btn-logout').innerHTML = `${iconSvg('user')} ${escapeHtml(t.logoutBtn)}`;
+      document.getElementById('btn-share-top').innerHTML = `${iconSvg('share')} ${languageMode === 'en' ? 'Share' : 'مشاركة'}`;
+      document.getElementById('btn-logout').innerHTML = `🚪 ${languageMode === 'en' ? 'Sign Out' : 'خروج'}`;
       document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
       document.getElementById('sidebar-copyright').textContent = t.copyright;
       document.getElementById('main-footer-text').textContent = t.copyright;
@@ -3289,7 +3368,7 @@
       document.getElementById('app-screen').classList.remove('hidden');
       applyPageDirectionAndChrome();
       renderView();
-      adjustTopbarPadding();
+      updateTopbarHeight();
       showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بك ' + userObj.displayName + '!'));
     }
 
@@ -3319,7 +3398,9 @@
     function updateHeaderStatus() {
       if (!currentUser || !userProgress) return;
       const t = T();
-      document.getElementById('user-status-badge').innerHTML = `${iconSvg('user')} ${escapeHtml(currentUser.displayName)} • ${escapeHtml(t.savedLabel)} ${iconSvg('check')}`;
+      const statusBadge = document.getElementById('user-status-badge');
+      statusBadge.innerHTML = `${iconSvg('user')} ${escapeHtml(t.savedLabel)} ${iconSvg('check')}`;
+      statusBadge.title = currentUser.displayName;
       const stats = computeStats();
       document.getElementById('sidebar-readiness-text').textContent = stats.overall + '%';
       document.getElementById('sidebar-readiness-bar').style.width = stats.overall + '%';
@@ -3553,6 +3634,11 @@
       renderView();
     }
 
+    function goHome() {
+      switchTab('dashboard');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function openLessonDirectly(domainId, lessonId) {
       selectedDomainId = domainId;
       selectedLessonId = lessonId;
@@ -3598,10 +3684,9 @@
       document.getElementById('auth-lang-en').classList.toggle('active', languageMode === 'en');
 
       const kwBtn = document.getElementById('btn-kw-mode');
-      kwBtn.innerHTML = `${iconSvg('key')} ${escapeHtml(keywordMode ? t.kwOn : t.kwOff)}`;
-      kwBtn.className = keywordMode ? 'btn-primary' : 'btn-secondary';
-      kwBtn.style.padding = '7px 12px';
-      kwBtn.style.fontSize = '0.78rem';
+      kwBtn.innerHTML = `${iconSvg('key')} ${languageMode === 'en' ? 'Key Clues' : 'مفاتيح الحل'}`;
+      kwBtn.className = keywordMode ? 'btn-primary topbar-control' : 'btn-secondary topbar-control';
+      kwBtn.setAttribute('aria-pressed', String(keywordMode));
     }
 
     function showToast(msg) {
@@ -5116,24 +5201,22 @@
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     window.addEventListener('resize', updateScrollProgress);
     initializeVisitorCounter();
-  
-    // Dynamically adjust so fixed topbar never covers content
-    function adjustTopbarPadding() {
+
+    function updateTopbarHeight() {
       const topbar = document.querySelector('.topbar');
       const app = document.getElementById('app-screen');
       if (topbar && app && !app.classList.contains('hidden')) {
-        const h = topbar.getBoundingClientRect().height;
-        document.documentElement.style.setProperty('--topbar-height', `${h}px`);
-        document.body.style.paddingTop = `${h + 16}px`;
+        document.documentElement.style.setProperty('--topbar-height', `${topbar.getBoundingClientRect().height}px`);
       }
     }
-    window.addEventListener('load', adjustTopbarPadding);
-    window.addEventListener('resize', adjustTopbarPadding);
-    window.addEventListener('orientationchange', adjustTopbarPadding);
+    window.addEventListener('load', updateTopbarHeight);
+    window.addEventListener('resize', updateTopbarHeight);
+    window.addEventListener('orientationchange', updateTopbarHeight);
     if (window.ResizeObserver) {
       const topbar = document.querySelector('.topbar');
-      if (topbar) new ResizeObserver(adjustTopbarPadding).observe(topbar);
+      if (topbar) new ResizeObserver(updateTopbarHeight).observe(topbar);
     }
+
 </script>
 </body>
 </html> 
