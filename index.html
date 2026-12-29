@@ -440,11 +440,91 @@
       gap: 5px;
       flex-wrap: nowrap;
       margin: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
     }
     .topbar .timer-digits {
       padding: 3px 6px;
       font-size: 0.76rem;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      color: var(--text);
     }
+    .topbar #dock-toggle-btn,
+    .topbar #dock-reset-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text);
+    }
+    .topbar #dock-toggle-btn:hover:not(:disabled),
+    .topbar #dock-reset-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    .topbar .switcher-group[aria-label="Theme switcher"] {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      gap: 2px;
+    }
+    .topbar .switcher-group[aria-label="Theme switcher"] .switch-pill.active {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    .topbar-overflow {
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .topbar-overflow-trigger {
+      list-style: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+    }
+    .topbar-overflow-trigger:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    .topbar-overflow-trigger::-webkit-details-marker { display: none; }
+    .topbar-overflow-menu {
+      position: absolute;
+      z-index: 20;
+      inset-block-start: calc(100% + 8px);
+      inset-inline-start: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 190px;
+      padding: 10px;
+      direction: rtl;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    html[dir="ltr"] .topbar-overflow-menu { direction: ltr; }
+    .topbar-plan-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .topbar-plan-control select {
+      width: auto;
+      min-width: 92px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+    }
+    .topbar .ui-icon { stroke-width: 1.5; }
     .timer-readout {
       display: flex;
       align-items: center;
@@ -1028,14 +1108,23 @@
 
     .mobile-menu-btn { display: none; }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
+      .topbar-row-one {
+        direction: ltr;
+        justify-content: space-between;
+        gap: 20px;
+      }
       .topbar-utility-row {
         display: flex;
+        flex: 0 1 auto;
         flex-wrap: nowrap;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 10px;
+        padding-top: 0;
       }
+      .topbar .brand-box { flex: 0 0 auto; }
+      .topbar .brand-text { direction: rtl; text-align: right; }
       .topbar-utility-row button,
       .topbar-utility-row .badge {
         white-space: nowrap;
@@ -1315,7 +1404,7 @@
     }
 
     .topbar {
-      position: relative;
+      position: static;
       top: auto;
       left: auto;
       right: auto;
@@ -1323,8 +1412,15 @@
       display: block;
       padding: calc(7px + env(safe-area-inset-top, 0px)) 12px 7px;
     }
-    .topbar-row-one { min-height: 42px; }
-    .topbar .brand-box { width: auto; flex: 1 1 auto; }
+    .topbar-row-one {
+      min-height: 42px;
+      flex-wrap: wrap;
+    }
+    .topbar .brand-box {
+      width: auto;
+      flex: 1 1 auto;
+      order: 1;
+    }
     .topbar .brand-home { max-width: 100%; gap: 8px; }
     .topbar .brand-logo { width: 36px; height: 36px; border-radius: 12px; }
     .topbar .brand-text { display: block; min-width: 0; }
@@ -1339,8 +1435,9 @@
     .topbar .brand-text #app-brand-sub { font-size: 0.62rem; }
     .topbar .topbar-account-actions { display: flex; align-items: center; gap: 6px; }
     .topbar .topbar-actions {
+      order: 2;
       width: 100%;
-      justify-content: space-between;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 6px;
       padding-top: 7px;
@@ -1356,6 +1453,7 @@
     .topbar #user-status-badge { display: inline-flex; }
     .topbar .topbar-control { min-height: 34px; }
     .topbar .topbar-icon-control { min-height: 34px; }
+    .topbar-overflow-menu { inset-inline-start: auto; inset-inline-end: 0; }
     html { scroll-padding-top: 16px; }
     #app-screen {
       min-height: 100vh;
@@ -1389,6 +1487,16 @@
       .topbar #user-status-badge { max-width: 62px; }
       .topbar .topbar-actions { gap: 4px; }
       .topbar .timer-readout { gap: 3px; }
+    }
+
+    @media (min-width: 960px) {
+      .topbar-row-one { flex-wrap: nowrap; }
+      .topbar .brand-box { order: 2; }
+      .topbar .topbar-actions {
+        order: 1;
+        width: auto;
+        padding-top: 0;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1479,6 +1587,46 @@
   <div id="app-screen" class="hidden">
     <header class="topbar">
       <div class="topbar-row-one">
+        <div class="topbar-actions topbar-utility-row">
+          <div class="timer-readout">
+            <span id="dock-timer-label"></span>
+            <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
+            <button type="button" id="dock-toggle-btn" class="btn-primary topbar-icon-control" onclick="toggleStudyTimer()"></button>
+            <button type="button" id="dock-reset-btn" class="btn-secondary topbar-icon-control" onclick="resetStudyTimer()"></button>
+          </div>
+
+          <div class="switcher-group" aria-label="Language switcher">
+            <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;"></span>
+            <button type="button" id="lang-btn-ar" class="switch-pill topbar-control" onclick="setLanguageMode('ar')">عربي</button>
+            <button type="button" id="lang-btn-en" class="switch-pill topbar-control" onclick="setLanguageMode('en')">EN</button>
+            <button type="button" id="lang-btn-mix" class="switch-pill topbar-control active" onclick="setLanguageMode('mix')">ثنائي</button>
+          </div>
+
+          <div class="switcher-group" aria-label="Theme switcher">
+            <button type="button" id="app-theme-auto" class="switch-pill topbar-icon-control active" onclick="setThemeMode('auto')"></button>
+            <button type="button" id="app-theme-light" class="switch-pill topbar-icon-control" onclick="setThemeMode('light')"></button>
+            <button type="button" id="app-theme-dark" class="switch-pill topbar-icon-control" onclick="setThemeMode('dark')"></button>
+          </div>
+
+          <button type="button" id="btn-share-top" class="btn-accent topbar-control" onclick="openShareModal()"></button>
+
+          <details class="topbar-overflow">
+            <summary id="topbar-overflow-trigger" class="btn-secondary topbar-control topbar-icon-control topbar-overflow-trigger" aria-label="More options" title="More options">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1" style="fill:currentColor;stroke:none"/></svg>
+            </summary>
+            <div class="topbar-overflow-menu">
+              <label class="topbar-plan-control" for="topbar-plan-select">
+                <span id="topbar-plan-label">Study plan</span>
+                <select id="topbar-plan-select" onchange="setStudyDurationDays(this.value)"></select>
+              </label>
+              <span class="badge topbar-control" id="dock-days-badge"></span>
+              <button type="button" id="btn-kw-mode" class="btn-primary topbar-control" onclick="toggleKeywordMode()"></button>
+              <button type="button" id="btn-logout" class="btn-secondary topbar-control" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
+              <span class="badge" id="user-status-badge"></span>
+            </div>
+          </details>
+        </div>
+
         <div class="brand-box">
           <button type="button" id="app-home-btn" class="brand-home" onclick="goHome()" aria-label="Return to home">
             <span class="brand-logo">AI</span>
@@ -1487,38 +1635,10 @@
               <span id="app-brand-sub"></span>
             </span>
           </button>
+          <div class="topbar-account-actions">
+            <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn topbar-control" onclick="toggleMobileSidebar()"></button>
+          </div>
         </div>
-        <div class="topbar-account-actions">
-          <span class="badge" id="user-status-badge"></span>
-          <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn topbar-control" onclick="toggleMobileSidebar()"></button>
-        </div>
-      </div>
-
-      <div class="topbar-actions topbar-utility-row">
-        <div class="timer-readout">
-          <span id="dock-timer-label"></span>
-          <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
-          <button type="button" id="dock-toggle-btn" class="btn-primary topbar-icon-control" onclick="toggleStudyTimer()"></button>
-          <button type="button" id="dock-reset-btn" class="btn-secondary topbar-icon-control" onclick="resetStudyTimer()"></button>
-        </div>
-        <span class="badge topbar-control" id="dock-days-badge"></span>
-
-        <div class="switcher-group" aria-label="Language switcher">
-          <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;"></span>
-          <button type="button" id="lang-btn-ar" class="switch-pill topbar-control" onclick="setLanguageMode('ar')">عربي</button>
-          <button type="button" id="lang-btn-en" class="switch-pill topbar-control" onclick="setLanguageMode('en')">EN</button>
-          <button type="button" id="lang-btn-mix" class="switch-pill topbar-control active" onclick="setLanguageMode('mix')">ثنائي</button>
-        </div>
-
-        <div class="switcher-group" aria-label="Theme switcher">
-          <button type="button" id="app-theme-auto" class="switch-pill topbar-icon-control active" onclick="setThemeMode('auto')"></button>
-          <button type="button" id="app-theme-light" class="switch-pill topbar-icon-control" onclick="setThemeMode('light')"></button>
-          <button type="button" id="app-theme-dark" class="switch-pill topbar-icon-control" onclick="setThemeMode('dark')"></button>
-        </div>
-
-        <button type="button" id="btn-kw-mode" class="btn-primary topbar-control" onclick="toggleKeywordMode()"></button>
-        <button type="button" id="btn-share-top" class="btn-accent topbar-control" onclick="openShareModal()"></button>
-        <button type="button" id="btn-logout" class="btn-secondary topbar-control" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
       </div>
     </header>
 
@@ -1871,6 +1991,10 @@
       play: '<path d="m8 5 11 7-11 7V5Z"/>',
       pause: '<path d="M8 5v14M16 5v14"/>',
       reset: '<path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 5v6h6"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+      moon: '<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>',
+      'theme-auto': '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',
+      logout: '<path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>',
       arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
     };
 
@@ -3106,19 +3230,28 @@
         const dEl = document.getElementById(darkId);
         const isAppSwitcher = autoId === 'app-theme-auto';
         if (aEl) {
-          aEl.textContent = isAppSwitcher ? '🌓' : t.themeAuto;
+          aEl.innerHTML = isAppSwitcher ? iconSvg('theme-auto') : t.themeAuto;
           aEl.classList.toggle('active', themeMode === 'auto');
-          if (isAppSwitcher) aEl.setAttribute('aria-label', t.themeAuto);
+          if (isAppSwitcher) {
+            aEl.setAttribute('aria-label', t.themeAuto);
+            aEl.title = t.themeAuto;
+          }
         }
         if (lEl) {
-          lEl.textContent = isAppSwitcher ? '☀️' : t.themeLight;
+          lEl.innerHTML = isAppSwitcher ? iconSvg('sun') : t.themeLight;
           lEl.classList.toggle('active', themeMode === 'light');
-          if (isAppSwitcher) lEl.setAttribute('aria-label', t.themeLight);
+          if (isAppSwitcher) {
+            lEl.setAttribute('aria-label', t.themeLight);
+            lEl.title = t.themeLight;
+          }
         }
         if (dEl) {
-          dEl.textContent = isAppSwitcher ? '🌙' : t.themeDark;
+          dEl.innerHTML = isAppSwitcher ? iconSvg('moon') : t.themeDark;
           dEl.classList.toggle('active', themeMode === 'dark');
-          if (isAppSwitcher) dEl.setAttribute('aria-label', t.themeDark);
+          if (isAppSwitcher) {
+            dEl.setAttribute('aria-label', t.themeDark);
+            dEl.title = t.themeDark;
+          }
         }
       });
     }
@@ -3235,16 +3368,22 @@
     function updateBottomDock() {
       const t = T();
       const sec = userProgress ? userProgress.studySeconds : 0;
-      document.getElementById('dock-timer-label').textContent = '⏱️';
+      document.getElementById('dock-timer-label').innerHTML = iconSvg('clock');
       document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
       document.getElementById('dock-days-badge').textContent =
         languageMode === 'en' ? `${studyDurationDays}d` : `${studyDurationDays} يوم`;
+      const planSelect = document.getElementById('topbar-plan-select');
+      const planDays = [...new Set([7, 14, 30, 60, studyDurationDays])].sort((a, b) => a - b);
+      planSelect.innerHTML = planDays.map(days =>
+        `<option value="${days}">${days} ${languageMode === 'en' ? 'days' : 'يوم'}</option>`
+      ).join('');
+      planSelect.value = String(studyDurationDays);
       const toggleBtn = document.getElementById('dock-toggle-btn');
-      toggleBtn.textContent = timerRunning ? '⏸️' : '▶️';
+      toggleBtn.innerHTML = iconSvg(timerRunning ? 'pause' : 'play');
       toggleBtn.setAttribute('aria-label', timerRunning ? t.dockPause : t.dockStart);
       toggleBtn.title = timerRunning ? t.dockPause : t.dockStart;
       const resetBtn = document.getElementById('dock-reset-btn');
-      resetBtn.textContent = '↺';
+      resetBtn.innerHTML = iconSvg('reset');
       resetBtn.setAttribute('aria-label', t.dockReset);
       resetBtn.title = t.dockReset;
     }
@@ -3318,8 +3457,13 @@
       document.getElementById('app-home-btn').title = homeLabel;
       document.getElementById('app-home-btn').setAttribute('aria-label', homeLabel);
       document.getElementById('lang-label-prefix').textContent = t.langPrefix;
+      const moreLabel = languageMode === 'en' ? 'More options' : 'خيارات إضافية';
+      const overflowTrigger = document.getElementById('topbar-overflow-trigger');
+      overflowTrigger.setAttribute('aria-label', moreLabel);
+      overflowTrigger.title = moreLabel;
+      document.getElementById('topbar-plan-label').textContent = languageMode === 'en' ? 'Study plan' : 'الخطة';
       document.getElementById('btn-share-top').innerHTML = `${iconSvg('share')} ${languageMode === 'en' ? 'Share' : 'مشاركة'}`;
-      document.getElementById('btn-logout').innerHTML = `🚪 ${languageMode === 'en' ? 'Sign Out' : 'خروج'}`;
+      document.getElementById('btn-logout').innerHTML = `${iconSvg('logout')} ${languageMode === 'en' ? 'Sign Out' : 'خروج'}`;
       document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
       document.getElementById('sidebar-copyright').textContent = t.copyright;
       document.getElementById('main-footer-text').textContent = t.copyright;
