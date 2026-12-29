@@ -1028,6 +1028,20 @@
 
     .mobile-menu-btn { display: none; }
 
+    @media (min-width: 900px) {
+      .topbar-utility-row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .topbar-utility-row button,
+      .topbar-utility-row .badge {
+        white-space: nowrap;
+      }
+    }
+
     @media (max-width: 960px) {
       .mobile-menu-btn { display: inline-flex; }
       .main-content { padding: 14px; }
