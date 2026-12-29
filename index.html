@@ -1918,7 +1918,7 @@
         simpleEn: 'Data Drift shifts input distributions; Concept Drift shifts the target relationship despite similar inputs. For rollouts: Shadow = zero user impact, Canary = gradual ramp, Blue-Green = two environments with fast switch.',
         analogyAr: 'تغير أعمار المستخدمين (Data Drift) يختلف عن تغير سلوكهم الشرائي تجاه نفس المنتج (Concept Drift).',
         analogyEn: 'A shift in user demographics (Data Drift) differs from a shift in how users respond to an offer (Concept Drift).',
-        clueAr: 'SHAP/LIME = single prediction explainability | No data sharing = Federated Learning.'
+        clueAr: 'Input distribution changes = Data Drift | Input-to-outcome relationship changes = Concept Drift.'
       }
     ];
 
@@ -1990,7 +1990,25 @@
       { id: 'g6', en: 'Shadow / Canary / Blue-Green', ar: 'استراتيجيات النشر الآمن', descAr: 'Shadow بلا أثر على المستخدم، Canary توسع تدريجي، Blue-Green بيئتان وتحويل فوري مع رجوع سريع.', descEn: 'Shadow = zero user impact; Canary = gradual ramp; Blue-Green = two environments with fast rollback.' },
       { id: 'g7', en: 'SLA / SLO / SLI', ar: 'اتفاقية ومؤشرات مستوى الخدمة', descAr: 'SLA عقد بعقوبة، SLO هدف داخلي، و SLI المقياس الفعلي المقاس.', descEn: 'SLA = contract with penalty; SLO = internal target; SLI = measured indicator.' },
       { id: 'g8', en: 'Authentication vs Authorization', ar: 'المصادقة مقابل التفويض', descAr: 'Authentication تحقق من هوية المستخدم (من أنت؟) و Authorization تحدد صلاحياته (ماذا يحق لك؟).', descEn: 'Authentication verifies identity (who you are); Authorization governs permissions (what you can do).' },
-      { id: 'g9', en: 'SHAP / LIME & Federated Learning', ar: 'التفسير والتعلم الفيدرالي', descAr: 'SHAP / LIME لتفسير تنبؤ واحد، و Federated Learning للتدريب دون مشاركة البيانات الخام.', descEn: 'SHAP / LIME explain single predictions; Federated Learning trains without sharing raw data.' }
+      { id: 'g9', en: 'SHAP / LIME & Federated Learning', ar: 'التفسير والتعلم الفيدرالي', descAr: 'SHAP / LIME لتفسير تنبؤ واحد، و Federated Learning للتدريب دون مشاركة البيانات الخام.', descEn: 'SHAP / LIME explain single predictions; Federated Learning trains without sharing raw data.' },
+      { id: 'g10', en: 'Differential Privacy', ar: 'الخصوصية التفاضلية', descAr: 'إضافة ضوضاء معايرة بحيث لا يغيّر فرد واحد النتيجة كثيرًا.', descEn: 'Adds calibrated noise so no single person changes the result much.' },
+      { id: 'g11', en: 'Epsilon', ar: 'إبسيلون', descAr: 'تضبط المفاضلة في الخصوصية التفاضلية.', descEn: 'Controls the trade-off in differential privacy.' },
+      { id: 'g12', en: 'Homomorphic Encryption', ar: 'التشفير المتماثل', descAr: 'إجراء حسابات على بيانات مشفرة.', descEn: 'Computes on encrypted data.' },
+      { id: 'g13', en: 'Fairness Metrics', ar: 'مقاييس العدالة', descAr: 'تشمل تكافؤ المعدل الإيجابي بين المجموعات (demographic parity)، وتكافؤ الاستدعاء (equal opportunity)، وتكافؤ TPR وFPR (equalized odds). قد تتعارض، لذا يُختار المقياس حسب السياق.', descEn: 'Include demographic parity (equal positive rates across groups), equal opportunity (equal recall), and equalized odds (equal TPR and FPR). They can conflict, so choose by context.' },
+      { id: 'g14', en: 'Adversarial Examples', ar: 'أمثلة عدائية', descAr: 'تغييرات صغيرة مصممة للمدخلات وقت الاستدلال تسبب مخرجات خاطئة.', descEn: 'Tiny crafted input changes at inference cause incorrect outputs.' },
+      { id: 'g15', en: 'Data Poisoning', ar: 'تسميم البيانات', descAr: 'إفساد بيانات التدريب.', descEn: 'Corrupting training data.' },
+      { id: 'g16', en: 'Model Extraction', ar: 'استخلاص النموذج', descAr: 'سرقة النموذج عبر الاستعلام عنه.', descEn: 'Stealing a model by querying it.' },
+      { id: 'g17', en: 'Model Inversion / Membership Inference', ar: 'عكس النموذج / استدلال العضوية', descAr: 'أساليب قد تسرّب بيانات التدريب.', descEn: 'Methods that can leak training data.' },
+      { id: 'g18', en: 'Prompt Injection', ar: 'حقن الأوامر', descAr: 'تعليمات مخفية في مدخل المستخدم أو في المستندات والصفحات المسترجعة تختطف النموذج اللغوي الكبير.', descEn: 'Hidden instructions in user input or retrieved documents and web pages hijack the LLM.' },
+      { id: 'g19', en: 'Model Card', ar: 'بطاقة النموذج', descAr: 'توثّق الاستخدام المقصود والحدود والمقاييس والمخاطر.', descEn: 'Documents intended use, limits, metrics, and risks.' },
+      { id: 'g20', en: 'Datasheet', ar: 'صحيفة البيانات', descAr: 'توثّق كيف جُمعت مجموعة البيانات وحدودها.', descEn: 'Documents how a dataset was collected and its limits.' },
+      { id: 'g21', en: 'Audit Trail', ar: 'سجل التدقيق', descAr: 'يسجل من فعل ماذا ومتى.', descEn: 'Records who did what and when.' },
+      { id: 'g22', en: 'NIST AI RMF', ar: 'إطار NIST لإدارة مخاطر الذكاء الاصطناعي', descAr: 'يتضمن أربع وظائف: Govern وMap وMeasure وManage.', descEn: 'Has four functions: Govern, Map, Measure, and Manage.' },
+      { id: 'g23', en: 'ISO/IEC 42001', ar: 'معيار ISO/IEC 42001', descAr: 'معيار قابل للاعتماد لنظام إدارة الذكاء الاصطناعي.', descEn: 'A certifiable AI management system standard.' },
+      { id: 'g24', en: 'GDPR', ar: 'اللائحة العامة لحماية البيانات (GDPR)', descAr: 'تشمل الموافقة وتقليل البيانات والمحو والشفافية.', descEn: 'Covers consent, data minimization, erasure, and transparency.' },
+      { id: 'g25', en: 'EU AI Act', ar: 'قانون الذكاء الاصطناعي الأوروبي', descAr: 'يصنف المخاطر إلى غير مقبولة وعالية ومحدودة ودنيا.', descEn: 'Uses unacceptable, high, limited, and minimal risk tiers.' },
+      { id: 'g26', en: 'Data Governance', ar: 'حوكمة البيانات', descAr: 'تشمل الملكية وتتبع المصدر وقواعد الجودة والتحكم بالوصول.', descEn: 'Covers ownership, lineage, quality rules, and access control.' },
+      { id: 'g27', en: 'AI Risk Management', ar: 'إدارة مخاطر الذكاء الاصطناعي', descAr: 'تحديد المخاطر وتقييمها ومعالجتها ومراقبتها.', descEn: 'Identifies, assesses, treats, and monitors risks.' }
     ];
 
     // =========================================================================
@@ -3331,13 +3349,100 @@
       return html;
     }
 
+    const AR_OPTION_TRANSLATIONS = {
+      'Regression': 'الانحدار',
+      'Outliers': 'القيم المتطرفة',
+      'REST': 'نقل تمثيل الحالة (REST)',
+      'ETL': 'الاستخراج والتحويل والتحميل (ETL)',
+      'ROI': 'العائد على الاستثمار (ROI)',
+      'Encoder-only (BERT)': 'محوّل الترميز فقط (BERT)',
+      'BLEU': 'مقياس BLEU',
+      'OAuth2': 'بروتوكول OAuth 2',
+      'Microservices': 'الخدمات المصغّرة',
+      'Clean, modular code': 'شيفرة نظيفة معيارية',
+      'Shadow': 'النشر الظلي (Shadow)',
+      'CI': 'التكامل المستمر (CI)',
+      'Adversarial examples': 'أمثلة عدائية',
+      'GDPR': 'اللائحة العامة لحماية البيانات (GDPR)',
+      'Underfitting (high bias)': 'نقص التعلّم (انحياز مرتفع)',
+      'Missing values': 'القيم المفقودة',
+      'CNN': 'الشبكة العصبية الالتفافية (CNN)',
+      'Hallucination': 'الهلوسة',
+      'Optimizers': 'خوارزميات التحسين',
+      'GAN': 'الشبكة التوليدية الخصومية (GAN)',
+      'scikit-learn': 'مكتبة scikit-learn',
+      'Kafka': 'منصة Kafka',
+      'Webhook': 'خطاف الويب (Webhook)',
+      'Canary': 'نشر الكناري (Canary)',
+      'SLI': 'مؤشر مستوى الخدمة (SLI)',
+      'Lifecycle': 'دورة الحياة',
+      'Blue-green': 'النشر الأزرق-الأخضر (Blue-Green)',
+      'Requirements matching': 'مطابقة المتطلبات',
+      'NIST AI RMF has four functions': 'لإطار NIST لإدارة مخاطر الذكاء الاصطناعي أربع وظائف',
+      'Model card': 'بطاقة النموذج',
+      'Defenses': 'الدفاعات',
+      'Technical communication': 'التواصل التقني',
+      'A neuron': 'عصبون',
+      'Vanishing gradients': 'تلاشي التدرجات',
+      'Cost levers': 'عوامل خفض التكلفة',
+      'GPU': 'وحدة معالجة الرسومات (GPU)',
+      'Cut latency with': 'خفض زمن الاستجابة باستخدام',
+      'Managed ML platforms': 'منصات تعلم الآلة المُدارة',
+      'On-premises': 'داخل مقر المؤسسة (On-premises)',
+      'Disaster recovery': 'التعافي من الكوارث',
+      'Bias sources': 'مصادر التحيز',
+      'SHAP': 'طريقة SHAP',
+      'Professional ethics': 'الأخلاقيات المهنية',
+      'Cross-functional work': 'العمل متعدد الوظائف',
+      'Exploding gradients': 'انفجار التدرجات',
+      'Data parallelism': 'التوازي على مستوى البيانات',
+      'Confusion matrix': 'مصفوفة الالتباس',
+      'Overfitting (high variance)': 'فرط التخصيص (تباين مرتفع)',
+      'Feature engineering': 'هندسة الخصائص',
+      'Class imbalance': 'عدم توازن الفئات',
+      'Random Forest': 'الغابة العشوائية (Random Forest)',
+      'Activations': 'دوال التنشيط',
+      'Quantization': 'التكميم',
+      'Tools': 'الأدوات',
+      'Data drift': 'انحراف البيانات',
+      'Cost review': 'مراجعة التكلفة',
+      'Fairness metrics': 'مقاييس العدالة',
+      'Homomorphic encryption': 'التشفير المتماثل',
+      'Prompt injection': 'حقن الأوامر',
+      'Agile/Scrum': 'أجايل/سكرم (Agile/Scrum)',
+      'RAG pipeline': 'خط معالجة RAG',
+      'Git': 'نظام Git لإدارة الإصدارات',
+      'Feature store': 'مخزن الخصائص',
+      'Operational metrics': 'المقاييس التشغيلية',
+      'End-to-end design': 'التصميم من البداية إلى النهاية',
+      'Vertical scaling': 'التوسع الرأسي',
+      'Federated learning': 'التعلم الاتحادي',
+      'Differential privacy': 'الخصوصية التفاضلية',
+      'Data types': 'أنواع البيانات',
+      'A/B test': 'اختبار A/B',
+      'Data leakage': 'تسرب البيانات',
+      'Supervised': 'التعلّم الخاضع للإشراف',
+      'Testing': 'الاختبار',
+      'Batch inference': 'الاستدلال على دفعات',
+      'High availability': 'التوافر العالي',
+      'Reproducibility': 'قابلية إعادة الإنتاج',
+      'Data lake': 'بحيرة البيانات',
+      'Saudi context': 'السياق السعودي',
+      'Manage expectations': 'إدارة التوقعات'
+    };
+
+    function localizedOptionArabic(opt) {
+      return opt.ar === opt.en ? (AR_OPTION_TRANSLATIONS[opt.en] || opt.ar) : opt.ar;
+    }
+
     function renderOptionLabel(opt) {
+      const optionAr = localizedOptionArabic(opt);
       if (languageMode === 'en') return `<span style="font-weight: 700;">${escapeHtml(opt.en)}</span>`;
-      if (languageMode === 'ar') return `<span style="font-weight: 700;">${escapeHtml(opt.ar)}</span>`;
+      if (languageMode === 'ar') return `<span style="font-weight: 700;">${escapeHtml(optionAr)}</span>`;
       return `
         <div>
           <div style="font-weight: 700;">${escapeHtml(opt.en)}</div>
-          <div style="font-size: 0.83rem; color: var(--muted);">${escapeHtml(opt.ar)}</div>
+          <div style="font-size: 0.83rem; color: var(--muted);">${escapeHtml(optionAr)}</div>
         </div>
       `;
     }
@@ -3345,8 +3450,8 @@
     function formatSingleOptionText(opt) {
       if (!opt) return languageMode === 'en' ? 'No answer selected' : 'لم يتم اختيار إجابة';
       if (languageMode === 'en') return opt.en;
-      if (languageMode === 'ar') return opt.ar;
-      return `${opt.ar} (${opt.en})`;
+      if (languageMode === 'ar') return localizedOptionArabic(opt);
+      return `${localizedOptionArabic(opt)} (${opt.en})`;
     }
 
     function computeStats() {
@@ -4885,7 +4990,14 @@
       const list = GLOSSARY_TERMS.filter(item => !glossSearch || item.en.toLowerCase().includes(glossSearch.toLowerCase()) || item.ar.includes(glossSearch) || item.descAr.includes(glossSearch) || item.descEn.toLowerCase().includes(glossSearch.toLowerCase()));
       return `
         <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.glossary} (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length})</h2>
-        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'البحث عن مصطلح...'}" style="margin-bottom: 16px;" />
+        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; document.getElementById('glossary-results').innerHTML=renderGlossaryResults();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'البحث عن مصطلح...'}" style="margin-bottom: 16px;" />
+        <div id="glossary-results">${renderGlossaryResults()}</div>
+      `;
+    }
+
+    function renderGlossaryResults() {
+      const list = GLOSSARY_TERMS.filter(item => !glossSearch || item.en.toLowerCase().includes(glossSearch.toLowerCase()) || item.ar.toLowerCase().includes(glossSearch.toLowerCase()) || item.descAr.toLowerCase().includes(glossSearch.toLowerCase()) || item.descEn.toLowerCase().includes(glossSearch.toLowerCase()));
+      return `
         <div class="grid-2">
           ${list.map(item => {
             const done = userProgress.masteredTerms.includes(item.id);
